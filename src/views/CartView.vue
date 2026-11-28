@@ -155,14 +155,9 @@ export default {
 
 <template>
   <section class="section">
-    <div class="section-entete entete-avec-action">
-      <div>
-        <h1>Mon panier ({{ totalArticles }})</h1>
-        <p class="texte-doux">Ajustez vos quantités, vos dates et vérifiez votre devis en dinars tunisiens</p>
-      </div>
-      <RouterLink to="/mes-reservations" class="bouton bouton-secondaire bouton-pill">
-        Mes réservations
-      </RouterLink>
+    <div class="section-entete">
+      <h1>Mon panier ({{ totalArticles }})</h1>
+      <p class="texte-doux">Ajustez vos quantités, vos dates et vérifiez votre devis en dinars tunisiens</p>
     </div>
 
     <div v-if="lignes.length === 0" class="etat-vide carte carte-moderne">

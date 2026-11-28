@@ -305,9 +305,6 @@ export default {
       <RouterLink to="/">Accueil</RouterLink>
       <RouterLink to="/packs">Packs</RouterLink>
       <RouterLink to="/materiel">Matériel</RouterLink>
-      <RouterLink to="/mes-reservations">
-        Réservations<span v-if="reservations.length > 0"> ({{ reservations.length }})</span>
-      </RouterLink>
       <RouterLink to="/avis">Avis ({{ reviews.length }})</RouterLink>
       <RouterLink to="/contact">Contact</RouterLink>
     </nav>
@@ -344,10 +341,6 @@ export default {
       <nav id="menu-mobile-secondaire" class="menu-mobile-panneau" aria-label="Menu secondaire">
         <div class="menu-groupe">
           <p class="menu-groupe-titre">Informations</p>
-          <RouterLink to="/mes-reservations" class="menu-lien-secondaire">
-            <span>Mes réservations</span>
-            <span class="badge badge-categorie">{{ reservations.length }}</span>
-          </RouterLink>
           <RouterLink to="/avis" class="menu-lien-secondaire">
             <span>Avis clients</span>
             <span class="badge badge-categorie">{{ reviews.length }}</span>
@@ -437,7 +430,6 @@ export default {
           <li><RouterLink to="/packs">Packs d'aventure</RouterLink></li>
           <li><RouterLink to="/materiel">Catalogue matériel</RouterLink></li>
           <li><RouterLink to="/panier">Mon panier</RouterLink></li>
-          <li><RouterLink to="/mes-reservations">Mes réservations</RouterLink></li>
           <li><RouterLink to="/avis">Avis des clients</RouterLink></li>
         </ul>
       </div>

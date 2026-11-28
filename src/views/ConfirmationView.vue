@@ -112,8 +112,8 @@ export default {
       </div>
 
       <div class="actions no-print" style="margin-top: 1.5rem">
-        <RouterLink to="/mes-reservations" class="bouton bouton-pill">Mes réservations →</RouterLink>
-        <RouterLink to="/packs" class="bouton bouton-secondaire bouton-pill">Retour au catalogue</RouterLink>
+        <RouterLink to="/packs" class="bouton bouton-pill">Retour au catalogue →</RouterLink>
+        <RouterLink to="/" class="bouton bouton-secondaire bouton-pill">Retour à l'accueil</RouterLink>
       </div>
     </div>
   </section>
@@ -121,6 +121,6 @@ export default {
   <section v-else class="section etat-vide carte carte-moderne">
     <h2>Réservation introuvable</h2>
     <p class="texte-doux">La référence « {{ reference }} » ne correspond à aucune réservation enregistrée.</p>
-    <RouterLink to="/mes-reservations" class="bouton bouton-pill">Voir mes réservations</RouterLink>
+    <RouterLink to="/packs" class="bouton bouton-pill">Voir les packs</RouterLink>
   </section>
 </template>

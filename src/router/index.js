@@ -47,12 +47,6 @@ const router = createRouter({
       meta: { title: 'Confirmation' },
     },
     {
-      path: '/mes-reservations',
-      name: 'mes-reservations',
-      component: () => import('../views/ReservationsView.vue'),
-      meta: { title: 'Mes réservations' },
-    },
-    {
       path: '/avis',
       name: 'avis',
       component: () => import('../views/ReviewsView.vue'),
