@@ -15,10 +15,24 @@ export default {
   data() {
     return {
       avantages: [
-        'Matériel professionnel certifié',
-        'Caution offerte pour les membres du club',
-        'Assurance casse en option',
-        'Packs de 3 à 7 jours pour la montagne, la mer et le désert',
+        {
+          numero: '01',
+          titre: 'Matériel certifié',
+          texte:
+            'Équipements professionnels contrôlés avant chaque départ pour la montagne, le littoral et le Sahara.',
+        },
+        {
+          numero: '02',
+          titre: 'Avantages club & sérénité',
+          texte:
+            'Caution offerte pour les membres du club et assurance casse en option pour partir l’esprit libre.',
+        },
+        {
+          numero: '03',
+          titre: 'Formules sur mesure',
+          texte:
+            'Packs complets de 3 à 7 jours adaptés à votre niveau, de Djebel Chambi aux dunes de Douz.',
+        },
       ],
     }
   },
@@ -27,27 +41,56 @@ export default {
       return this.packs.filter((p) => p.enPromotion).length
     },
   },
+  methods: {
+    imageParDefaut(event) {
+      if (!event.target.src.includes('placeholder.svg')) {
+        event.target.src = '/images/placeholder.svg'
+      }
+    },
+  },
 }
 </script>
 
 <template>
-  <section class="hero section">
-    <h2>Louez votre matériel d'aventure en Tunisie</h2>
-    <p>{{ agence }} vous équipe pour la montagne, la mer et le désert.</p>
-    <div class="hero-actions">
-      <RouterLink to="/packs" class="bouton bouton-accent">Découvrir les packs</RouterLink>
+  <section class="hero-editorial section">
+    <p class="hero-surtitre">Équipement plein air en Tunisie</p>
+    <h1 class="hero-titre">L'aventure équipée au cœur des paysages de Tunisie.</h1>
+    <p class="hero-sous-titre">
+      {{ agence }} vous fournit du matériel certifié pour explorer les crêtes montagneuses, les côtes
+      méditerranéennes et les dunes du Sahara en toute autonomie.
+    </p>
+    <div class="hero-editorial-actions">
+      <RouterLink to="/packs" class="bouton bouton-accent">Découvrir nos packs</RouterLink>
       <span v-if="nbPromos > 0" class="badge badge-promo">
         {{ nbPromos }} {{ nbPromos > 1 ? 'packs' : 'pack' }} en promotion
       </span>
     </div>
   </section>
 
-  <section class="section">
-    <div class="section-entete">
-      <h2>Pourquoi nous choisir ?</h2>
+  <section class="banniere-panoramique section" aria-label="Paysages de Tunisie">
+    <img
+      src="/images/hero_tunisie.jpg"
+      alt="Randonneurs face aux montagnes et vallées de Tunisie au lever du soleil"
+      width="1600"
+      height="900"
+      @error="imageParDefaut"
+    />
+  </section>
+
+  <section class="section section-piliers">
+    <div class="piliers-entete">
+      <h2>Pourquoi choisir {{ agence }} ?</h2>
+      <p class="texte-doux">
+        Notre approche place la sécurité, la fiabilité du matériel et l'autonomie au centre de chaque expédition.
+      </p>
     </div>
-    <ul class="avantages">
-      <li v-for="avantage in avantages" :key="avantage">{{ avantage }}</li>
-    </ul>
+
+    <div class="grille-piliers">
+      <article v-for="avantage in avantages" :key="avantage.numero" class="carte pilier-carte">
+        <span class="pilier-numero">{{ avantage.numero }}</span>
+        <h3>{{ avantage.titre }}</h3>
+        <p class="texte-doux">{{ avantage.texte }}</p>
+      </article>
+    </div>
   </section>
 </template>

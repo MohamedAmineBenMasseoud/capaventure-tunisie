@@ -304,6 +304,107 @@ footer {
   margin-top: var(--espace-5);
 }
 
+/* Accueil éditorial & bannière panoramique */
+.hero-editorial {
+  text-align: center;
+  padding: var(--espace-6) var(--espace-4) var(--espace-4);
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-surtitre {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--couleur-accent);
+  margin-bottom: var(--espace-3);
+}
+
+.hero-titre {
+  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  line-height: 1.15;
+  color: var(--couleur-texte);
+  margin-bottom: var(--espace-4);
+}
+
+.hero-sous-titre {
+  font-size: 1.05rem;
+  color: var(--couleur-texte-doux);
+  max-width: 58ch;
+  margin: 0 auto var(--espace-5);
+}
+
+.hero-editorial-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-3);
+}
+
+.banniere-panoramique {
+  width: 100%;
+  border-radius: var(--rayon-lg);
+  overflow: hidden;
+  box-shadow: var(--ombre-md);
+  background-color: var(--couleur-sable-fonce);
+}
+
+.banniere-panoramique img {
+  width: 100%;
+  height: clamp(220px, 34vw, 420px);
+  object-fit: cover;
+  object-position: center;
+}
+
+.section-piliers {
+  background-color: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-lg);
+  padding: var(--espace-6) var(--espace-5);
+  box-shadow: var(--ombre-sm);
+}
+
+.piliers-entete {
+  max-width: 640px;
+  padding-bottom: var(--espace-4);
+  margin-bottom: var(--espace-5);
+  border-bottom: 1px solid var(--couleur-sable-fonce);
+}
+
+.grille-piliers {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espace-4);
+}
+
+@media (min-width: 600px) {
+  .grille-piliers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .grille-piliers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.pilier-carte {
+  box-shadow: none;
+  border-color: var(--couleur-sable-fonce);
+}
+
+.pilier-numero {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--couleur-accent);
+  margin-bottom: var(--espace-2);
+}
+
 /* Boutons (zones cliquables >= 44 px) */
 .bouton,
 .petit {
