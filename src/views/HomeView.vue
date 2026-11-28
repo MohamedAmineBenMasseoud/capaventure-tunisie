@@ -95,7 +95,7 @@ export default {
       })
     },
     materielApercu() {
-      return this.inventaire.slice(0, 3)
+      return (this.inventaire || []).slice(0, 3)
     },
   },
   methods: {
@@ -108,7 +108,7 @@ export default {
       return pack.variantes.reduce((total, v) => total + v.places, 0)
     },
     notePack(packId) {
-      const avis = this.reviews.filter((r) => r.packId === packId)
+      const avis = (this.reviews || []).filter((r) => r.packId === packId)
       if (avis.length === 0) {
         return '5.0'
       }
