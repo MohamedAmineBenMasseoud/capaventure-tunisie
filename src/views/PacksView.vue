@@ -36,7 +36,7 @@ export default {
         { valeur: 90, libelle: "Jusqu'à 90 DT / jour" },
       ],
       optionsTri: [
-        { valeur: 'pertinence', libelle: 'Tri : Pertinence' },
+        { valeur: 'pertinence', libelle: 'Pertinence' },
         { valeur: 'prix-asc', libelle: 'Prix croissant' },
         { valeur: 'prix-desc', libelle: 'Prix décroissant' },
         { valeur: 'nom-az', libelle: 'Nom A-Z' },
@@ -104,7 +104,7 @@ export default {
     },
     libelleTriActif() {
       const option = this.optionsTri.find((o) => o.valeur === this.tri)
-      return option ? option.libelle : 'Tri : Pertinence'
+      return option ? 'Tri : ' + option.libelle : 'Tri : Pertinence'
     },
     // Filtre puis trie une copie du tableau d'origine pour ne jamais le muter
     packsFiltres() {

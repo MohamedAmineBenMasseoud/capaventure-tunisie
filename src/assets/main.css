@@ -1689,17 +1689,19 @@ label.inline,
 /* Menus déroulants personnalisés (PacksView) */
 .dropdown-custom {
   position: relative;
-  flex: 1 1 185px;
+  flex: 1 1 auto;
 }
 
 .dropdown-bouton {
   width: 100%;
   min-height: 44px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--espace-3);
-  padding: 0 var(--espace-4);
+  gap: 8px;
+  padding: 10px 16px;
+  white-space: nowrap;
+  flex-shrink: 0;
   border-radius: var(--rayon-pill);
   border: 1px solid var(--couleur-bordure);
   background-color: var(--couleur-sable);
@@ -1741,9 +1743,11 @@ label.inline,
 .dropdown-liste {
   position: absolute;
   top: calc(100% + 6px);
-  left: 0;
   right: 0;
-  min-width: 210px;
+  left: auto;
+  min-width: 100%;
+  width: max-content;
+  max-width: 260px;
   z-index: 40;
   list-style: none;
   margin: 0;
