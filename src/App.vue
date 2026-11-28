@@ -3,6 +3,7 @@ export default {
   name: 'App',
   data() {
     return {
+      menuOuvert: false,
       agence: 'CapAventure Tunisie',
       client: 'Sami',
       abonneClub: true,
@@ -157,35 +158,81 @@ export default {
         this.inventaire.splice(index, 1)
       }
     },
+    gererToucheEchap(event) {
+      if (event.key === 'Escape' && this.menuOuvert) {
+        this.menuOuvert = false
+      }
+    },
+  },
+  watch: {
+    // Ferme automatiquement le menu mobile lors d'un changement de page
+    $route() {
+      this.menuOuvert = false
+    },
+  },
+  // Écoute la touche Échap pour fermer le menu mobile
+  mounted() {
+    window.addEventListener('keydown', this.gererToucheEchap)
+  },
+  beforeUnmount() {
+    window.removeEventListener('keydown', this.gererToucheEchap)
   },
 }
 </script>
 
 <template>
+  <a href="#contenu-principal" class="lien-evitement">Aller au contenu</a>
+
   <header class="site-header">
-    <div class="marque">
-      <RouterLink to="/" class="marque-lien" aria-label="Accueil CapAventure Tunisie">
-        <img src="/logo.png" alt="CapAventure Tunisie" class="logo-site" width="110" height="70" />
-      </RouterLink>
-      <p>Bienvenue, {{ client }}</p>
+    <div class="header-barre">
+      <div class="marque">
+        <RouterLink to="/" class="marque-lien" aria-label="Accueil CapAventure Tunisie">
+          <img src="/logo.png" alt="CapAventure Tunisie" class="logo-site" width="110" height="70" />
+        </RouterLink>
+        <p>Bienvenue, {{ client }}</p>
+      </div>
+
+      <div class="header-mobile-actions">
+        <RouterLink to="/panier" class="panier-mobile-badge" aria-label="Voir le panier">
+          Panier ({{ panier.length }})
+        </RouterLink>
+        <button
+          type="button"
+          class="bouton-burger"
+          :aria-expanded="menuOuvert"
+          aria-controls="navigation-principale"
+          :aria-label="menuOuvert ? 'Fermer le menu' : 'Ouvrir le menu'"
+          @click="menuOuvert = !menuOuvert"
+        >
+          <svg v-if="!menuOuvert" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <svg v-else width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <nav>
+    <nav id="navigation-principale" class="nav-principale" :class="{ ouvert: menuOuvert }" aria-label="Navigation principale">
       <RouterLink to="/">Accueil</RouterLink>
       <RouterLink to="/packs">Packs</RouterLink>
       <RouterLink to="/materiel">Matériel</RouterLink>
       <RouterLink to="/panier">Panier ({{ panier.length }})</RouterLink>
       <RouterLink to="/avis">Avis ({{ reviews.length }})</RouterLink>
       <RouterLink to="/contact">Contact</RouterLink>
-    </nav>
 
-    <label class="club">
-      <input type="checkbox" v-model="abonneClub" />
-      Membre du club
-    </label>
+      <label class="club">
+        <input type="checkbox" v-model="abonneClub" />
+        Membre du club
+      </label>
+    </nav>
   </header>
 
-  <main>
+  <main id="contenu-principal">
     <RouterView
       :agence="agence"
       :packs="packs"
