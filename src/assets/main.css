@@ -2659,6 +2659,173 @@ label.inline,
   }
 }
 
+/* Cartes Matériel (GearCard & InventoryView) */
+.gear-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  padding: var(--espace-4);
+  border: 1px solid rgba(214, 206, 190, 0.7);
+  box-shadow: 0 6px 22px rgba(31, 41, 36, 0.06);
+}
+
+.gear-card-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+  margin-bottom: var(--espace-3);
+}
+
+.gear-icone {
+  margin-bottom: 0;
+}
+
+.gear-statut-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--rayon-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.statut-point {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+.gear-statut-pill.ok {
+  background-color: var(--couleur-succes-fond);
+  color: var(--couleur-succes);
+}
+
+.gear-statut-pill.faible {
+  background-color: var(--couleur-alerte-fond);
+  color: var(--couleur-alerte);
+}
+
+.gear-statut-pill.rupture {
+  background-color: var(--couleur-erreur-fond);
+  color: var(--couleur-erreur);
+}
+
+.gear-corps {
+  flex: 1;
+  gap: var(--espace-1);
+  padding-bottom: var(--espace-4);
+}
+
+.gear-corps h3 {
+  font-size: 1.08rem;
+  margin-bottom: var(--espace-1);
+}
+
+.gear-prix {
+  margin: 0;
+  color: var(--couleur-texte);
+}
+
+.gear-prix strong {
+  font-size: 1.2rem;
+  color: var(--couleur-primaire-fonce);
+}
+
+.gear-card-pied {
+  margin-top: auto;
+  padding-top: var(--espace-3);
+  border-top: 1px solid var(--couleur-sable-fonce);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-2);
+}
+
+.stepper-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--rayon-pill);
+  background-color: var(--couleur-sable);
+  border: 1px solid var(--couleur-bordure);
+}
+
+.stepper-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--couleur-surface);
+  color: var(--couleur-texte);
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--ombre-sm);
+  transition: background-color var(--transition-rapide), color var(--transition-rapide);
+}
+
+.stepper-btn:hover:not(:disabled) {
+  background-color: var(--couleur-primaire);
+  color: #ffffff;
+}
+
+.stepper-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.stepper-valeur {
+  min-width: 30px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--couleur-texte);
+}
+
+.bouton-supprimer-doux {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--rayon-pill);
+  border: 1px solid rgba(185, 28, 28, 0.16);
+  background-color: #fdf2f2;
+  color: var(--couleur-erreur);
+  font-family: inherit;
+  font-size: var(--taille-petit);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-rapide), border-color var(--transition-rapide);
+}
+
+.bouton-supprimer-doux:hover {
+  background-color: var(--couleur-erreur-fond);
+  border-color: rgba(185, 28, 28, 0.35);
+}
+
+.carte-resume-inventaire {
+  margin-top: var(--espace-5);
+  border-radius: 20px;
+  padding: var(--espace-4) var(--espace-5);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+}
+
 /* Optimisations spécifiques téléphone (< 600 px) */
 @media (max-width: 599px) {
   .hero-editorial {
