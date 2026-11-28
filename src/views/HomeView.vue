@@ -143,7 +143,9 @@ export default {
         <h2>Packs populaires</h2>
         <p class="texte-doux">Nos sélections les plus demandées cette saison</p>
       </div>
-      <RouterLink to="/packs" class="bouton-cercle" aria-label="Voir tous les packs">→</RouterLink>
+      <RouterLink to="/packs" class="bouton bouton-secondaire bouton-pill">
+        Voir tous les packs →
+      </RouterLink>
     </div>
 
     <div class="grille">

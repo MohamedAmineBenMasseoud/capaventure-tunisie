@@ -62,36 +62,39 @@ export default {
       <h3>{{ pack.titre }}</h3>
       <p class="texte-doux texte-resume">{{ pack.description }}</p>
 
-      <div class="pack-prix-note">
-        <p class="pack-prix">
-          À partir de <strong>{{ pack.prixJour }} DT</strong> <span class="texte-petit">/ jour</span>
-        </p>
-        <p v-if="noteMoyenne !== null" class="pack-note" :aria-label="'Note ' + noteMoyenne + ' sur 5'">
-          <span class="etoile" aria-hidden="true">★</span> {{ noteMoyenne }} ({{ avisPack.length }})
-        </p>
-      </div>
+      <div class="pack-bas-infos">
+        <div class="pack-prix-note">
+          <p class="pack-prix">
+            À partir de <strong>{{ pack.prixJour }} DT</strong> <span class="texte-petit">/ jour</span>
+          </p>
+          <p v-if="noteMoyenne !== null" class="pack-note" :aria-label="'Note ' + noteMoyenne + ' sur 5'">
+            <span class="etoile" aria-hidden="true">★</span> {{ noteMoyenne }} ({{ avisPack.length }})
+          </p>
+        </div>
 
-      <div class="carte-stats">
-        <div class="stat-item">
-          <span class="stat-valeur" :class="placesTotales > 10 ? 'ok' : placesTotales > 0 ? 'warn' : 'rupture'">
-            {{ placesTotales }}
-          </span>
-          <span class="stat-label">{{ placesTotales > 1 ? 'Places' : 'Place' }}</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-valeur">{{ pack.variantes.length }}</span>
-          <span class="stat-label">{{ pack.variantes.length > 1 ? 'Variantes' : 'Variante' }}</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-valeur">{{ pack.equipements.length }}</span>
-          <span class="stat-label">Inclus</span>
+        <div class="carte-stats">
+          <div class="stat-item">
+            <span class="stat-valeur" :class="placesTotales > 10 ? 'ok' : placesTotales > 0 ? 'warn' : 'rupture'">
+              <span v-if="placesTotales > 0 && placesTotales <= 10" class="point-alerte" aria-hidden="true"></span>
+              {{ placesTotales }}
+            </span>
+            <span class="stat-label">{{ placesTotales > 1 ? 'Places' : 'Place' }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-valeur">{{ pack.variantes.length }}</span>
+            <span class="stat-label">{{ pack.variantes.length > 1 ? 'Variantes' : 'Variante' }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-valeur">{{ pack.equipements.length }}</span>
+            <span class="stat-label">Inclus</span>
+          </div>
         </div>
       </div>
     </div>
 
     <div class="carte-pied">
       <RouterLink :to="{ name: 'pack', params: { id: pack.id } }" class="bouton bouton-pill">
-        {{ placesTotales === 0 ? 'Voir les détails' : 'Voir le pack' }}
+        {{ placesTotales === 0 ? 'Voir les détails →' : 'Voir le pack →' }}
       </RouterLink>
     </div>
   </article>
