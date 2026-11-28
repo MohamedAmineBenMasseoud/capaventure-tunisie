@@ -14,6 +14,12 @@ export default {
       type: Array,
       required: true,
     },
+    packs: {
+      type: Array,
+      default() {
+        return []
+      },
+    },
   },
   emits: ['add-review'],
   methods: {
@@ -33,13 +39,13 @@ export default {
 <template>
   <section class="section">
     <div class="section-entete">
-      <h2>Avis des clients ({{ reviews.length }})</h2>
-      <p v-if="reviews.length > 0" class="montant">Note moyenne : {{ noteMoyenne }}/5</p>
+      <h1>Avis des clients ({{ reviews.length }})</h1>
+      <p v-if="reviews.length > 0" class="montant">Note moyenne : {{ noteMoyenne }} / 5 ★</p>
     </div>
 
-    <ReviewForm @review-submitted="envoyerAvis" />
+    <ReviewForm :packs="packs" @review-submitted="envoyerAvis" />
 
-    <ReviewList v-if="reviews.length > 0" :reviews="reviews" />
+    <ReviewList v-if="reviews.length > 0" :reviews="reviews" :packs="packs" />
     <p v-else class="etat-vide">Aucun avis pour le moment. Soyez le premier !</p>
   </section>
 </template>

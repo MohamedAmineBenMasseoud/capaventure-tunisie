@@ -1448,17 +1448,72 @@ label.inline,
 
 /* Cartes produits modernes */
 .pack-card {
-  border-radius: 20px;
-  padding: var(--espace-3);
-  border-color: rgba(214, 206, 190, 0.7);
+  border-radius: 22px;
+  padding: var(--espace-4);
+  border: 1px solid rgba(214, 206, 190, 0.7);
+  box-shadow: 0 6px 22px rgba(31, 41, 36, 0.06);
 }
 
 .pack-card .carte-media {
-  border-radius: 14px;
+  border-radius: 16px;
 }
 
 .pack-card .carte-media img {
-  border-radius: 14px;
+  border-radius: 16px;
+}
+
+.badge-promo-terracotta {
+  background-color: var(--couleur-accent);
+  color: #ffffff;
+}
+
+.pack-meta-ligne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-2);
+  margin-bottom: var(--espace-1);
+}
+
+.pack-prix-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--espace-2);
+  margin: var(--espace-1) 0;
+}
+
+.pack-prix {
+  margin: 0;
+  font-size: var(--taille-petit);
+  color: var(--couleur-texte);
+}
+
+.pack-prix strong {
+  font-size: 1.15rem;
+  color: var(--couleur-primaire-fonce);
+}
+
+.pack-prix-detail {
+  margin: var(--espace-2) 0 0;
+  font-size: 1.15rem;
+}
+
+.pack-prix-detail strong {
+  font-size: 1.5rem;
+  color: var(--couleur-primaire-fonce);
+}
+
+.pack-note {
+  margin: 0;
+  font-size: var(--taille-petit);
+  font-weight: 600;
+  color: var(--couleur-texte);
+}
+
+.pack-note .etoile {
+  color: #d97706;
 }
 
 .badge-flottant {
@@ -1520,6 +1575,45 @@ label.inline,
   margin-bottom: var(--espace-5);
 }
 
+.filtres-haut {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+}
+
+.filtres-selects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-2);
+}
+
+.select-pilule {
+  border-radius: var(--rayon-pill) !important;
+  padding-left: var(--espace-4) !important;
+  padding-right: var(--espace-4) !important;
+  flex: 1 1 180px;
+}
+
+@media (min-width: 900px) {
+  .filtres-haut {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .filtres-haut .recherche-pill {
+    flex: 1;
+  }
+
+  .filtres-selects {
+    flex-wrap: nowrap;
+  }
+
+  .select-pilule {
+    width: auto;
+    min-width: 190px;
+  }
+}
+
 .recherche-pill {
   position: relative;
   display: flex;
@@ -1562,6 +1656,9 @@ label.inline,
 }
 
 .chip-filtre {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 44px;
   padding: var(--espace-2) var(--espace-4);
   border-radius: var(--rayon-pill);
@@ -1581,9 +1678,86 @@ label.inline,
 }
 
 .chip-filtre.actif {
-  background-color: var(--couleur-texte);
+  background-color: var(--couleur-primaire);
   color: #ffffff;
-  border-color: var(--couleur-texte);
+  border-color: var(--couleur-primaire);
+}
+
+.chip-promo.actif {
+  background-color: var(--couleur-accent);
+  border-color: var(--couleur-accent);
+  color: #ffffff;
+}
+
+.sr-only-check {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+/* Fil d'Ariane & Onglets (PackDetailView) */
+.fil-ariane {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-2);
+  margin-bottom: var(--espace-4);
+  font-size: var(--taille-petit);
+  color: var(--couleur-texte-doux);
+}
+
+.fil-ariane a {
+  color: var(--couleur-primaire-fonce);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.fil-ariane a:hover {
+  text-decoration: underline;
+}
+
+.onglets-barre {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-2);
+  border-bottom: 1px solid var(--couleur-sable-fonce);
+  margin-bottom: var(--espace-4);
+}
+
+.onglet-bouton {
+  min-height: 44px;
+  padding: var(--espace-2) var(--espace-4);
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  font-family: inherit;
+  font-size: var(--taille-texte);
+  font-weight: 600;
+  color: var(--couleur-texte-doux);
+  cursor: pointer;
+  transition: color var(--transition-rapide), border-color var(--transition-rapide);
+}
+
+.onglet-bouton:hover {
+  color: var(--couleur-texte);
+}
+
+.onglet-bouton.actif {
+  color: var(--couleur-primaire-fonce);
+  border-bottom-color: var(--couleur-primaire);
+}
+
+.onglet-contenu {
+  padding-top: var(--espace-2);
+}
+
+.avis-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-2);
 }
 
 /* Page Détail immersive (inspirée fiche hébergement) */

@@ -9,7 +9,26 @@ export default {
       abonneClub: true,
       tarifJournalierBase: 75,
       panier: [],
-      reviews: [],
+      reviews: [
+        {
+          packId: 1,
+          nom: 'Amine Ben Salah',
+          note: 5,
+          avis: 'Matériel impeccable pour notre trek de 4 jours à Djebel Chambi. Tente ultralégère et très facile à monter.',
+        },
+        {
+          packId: 2,
+          nom: 'Nour Trabelsi',
+          note: 5,
+          avis: 'Super sortie en kayak au Cap Bon, les sacs étanches et les gilets étaient comme neufs.',
+        },
+        {
+          packId: 3,
+          nom: 'Youssef Gharbi',
+          note: 4,
+          avis: 'Bivouac inoubliable à Douz. Le sac de couchage tient vraiment chaud pendant la nuit fraîche du désert.',
+        },
+      ],
       reglesSecurite: [
         'Contrôle obligatoire des mousquetons avant le départ',
         "Pièce d'identité et caution requises",
@@ -19,6 +38,10 @@ export default {
         {
           id: 1,
           titre: 'Pack Expédition Haute Randonnée',
+          categorie: 'Montagne',
+          prixJour: 85,
+          niveau: 'Difficile',
+          duree: '3 à 7 jours',
           description: 'Matériel professionnel certifié pour traversées et expéditions de 3 à 7 jours.',
           lienGuide: 'https://example.com/guides/haute-randonnee',
           enPromotion: true,
@@ -37,6 +60,10 @@ export default {
         {
           id: 2,
           titre: 'Pack Kayak & Mer',
+          categorie: 'Mer',
+          prixJour: 65,
+          niveau: 'Moyen',
+          duree: '1 à 3 jours',
           description: 'Tout le nécessaire pour explorer les côtes et les lagons en kayak.',
           lienGuide: 'https://example.com/guides/kayak',
           enPromotion: false,
@@ -50,6 +77,10 @@ export default {
         {
           id: 3,
           titre: 'Pack Désert & Étoiles',
+          categorie: 'Désert',
+          prixJour: 75,
+          niveau: 'Moyen',
+          duree: '2 à 5 jours',
           description: 'Bivouac sous les étoiles dans le Sahara tunisien.',
           lienGuide: 'https://example.com/guides/desert',
           enPromotion: true,
@@ -63,6 +94,10 @@ export default {
         {
           id: 4,
           titre: 'Pack Escalade & Via Ferrata Zaghouan',
+          categorie: 'Montagne',
+          prixJour: 70,
+          niveau: 'Difficile',
+          duree: '1 à 2 jours',
           description: 'Équipement certifié UIAA pour les falaises du Djebel Zaghouan et les voies équipées.',
           lienGuide: 'https://example.com/guides/escalade',
           enPromotion: false,
@@ -81,6 +116,10 @@ export default {
         {
           id: 5,
           titre: 'Pack Bivouac Forêt de Kroumirie',
+          categorie: 'Montagne',
+          prixJour: 55,
+          niveau: 'Facile',
+          duree: '2 à 4 jours',
           description: "Kit complet pour un week-end nature dans les forêts de chênes-lièges d'Aïn Draham.",
           lienGuide: 'https://example.com/guides/bivouac-kroumirie',
           enPromotion: true,
@@ -99,6 +138,10 @@ export default {
         {
           id: 6,
           titre: 'Pack Paddle & Snorkeling Djerba',
+          categorie: 'Mer',
+          prixJour: 50,
+          niveau: 'Facile',
+          duree: '1 à 3 jours',
           description: 'Explorez les eaux calmes de Djerba et les criques de Tabarka en toute autonomie.',
           lienGuide: 'https://example.com/guides/paddle',
           enPromotion: false,

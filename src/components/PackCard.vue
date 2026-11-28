@@ -6,10 +6,26 @@ export default {
       type: Object,
       required: true,
     },
+    reviews: {
+      type: Array,
+      default() {
+        return []
+      },
+    },
   },
   computed: {
     placesTotales() {
       return this.pack.variantes.reduce((total, v) => total + v.places, 0)
+    },
+    avisPack() {
+      return this.reviews.filter((r) => r.packId === this.pack.id)
+    },
+    noteMoyenne() {
+      if (this.avisPack.length === 0) {
+        return null
+      }
+      const somme = this.avisPack.reduce((total, r) => total + r.note, 0)
+      return (somme / this.avisPack.length).toFixed(1)
     },
   },
   methods: {
@@ -33,13 +49,27 @@ export default {
         loading="lazy"
         @error="imageParDefaut"
       />
-      <span v-if="pack.enPromotion" class="promo-badge">Promo</span>
+      <span v-if="pack.enPromotion" class="badge badge-promo-terracotta badge-flottant">PROMO</span>
       <span v-else-if="placesTotales === 0" class="badge badge-complet badge-flottant">Complet</span>
     </div>
 
     <div class="carte-corps">
+      <div class="pack-meta-ligne">
+        <span class="badge badge-categorie">{{ pack.categorie }}</span>
+        <span class="texte-petit">{{ pack.niveau }} · {{ pack.duree }}</span>
+      </div>
+
       <h3>{{ pack.titre }}</h3>
       <p class="texte-doux texte-resume">{{ pack.description }}</p>
+
+      <div class="pack-prix-note">
+        <p class="pack-prix">
+          À partir de <strong>{{ pack.prixJour }} DT</strong> <span class="texte-petit">/ jour</span>
+        </p>
+        <p v-if="noteMoyenne !== null" class="pack-note" :aria-label="'Note ' + noteMoyenne + ' sur 5'">
+          <span class="etoile" aria-hidden="true">★</span> {{ noteMoyenne }} ({{ avisPack.length }})
+        </p>
+      </div>
 
       <div class="carte-stats">
         <div class="stat-item">
@@ -61,7 +91,7 @@ export default {
 
     <div class="carte-pied">
       <RouterLink :to="{ name: 'pack', params: { id: pack.id } }" class="bouton bouton-pill">
-        Voir le pack
+        {{ placesTotales === 0 ? 'Voir les détails' : 'Voir le pack' }}
       </RouterLink>
     </div>
   </article>

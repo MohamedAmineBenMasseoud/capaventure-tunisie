@@ -16,6 +16,12 @@ export default {
       type: Array,
       required: true,
     },
+    reviews: {
+      type: Array,
+      default() {
+        return []
+      },
+    },
   },
   data() {
     return {
@@ -141,7 +147,7 @@ export default {
     </div>
 
     <div class="grille">
-      <PackCard v-for="pack in packsVedettes" :key="pack.id" :pack="pack" />
+      <PackCard v-for="pack in packsVedettes" :key="pack.id" :pack="pack" :reviews="reviews" />
     </div>
   </section>
 </template>
