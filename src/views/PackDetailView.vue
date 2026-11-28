@@ -164,6 +164,7 @@ export default {
           </div>
           <h1>{{ pack.titre }}</h1>
           <p class="pack-prix-detail">
+            <span v-if="pack.enPromotion && pack.prixOriginal" class="prix-barre">{{ pack.prixOriginal }} DT</span>
             <strong>{{ pack.prixJour }} DT</strong> <span class="texte-petit">/ jour</span>
           </p>
         </div>

@@ -65,7 +65,9 @@ export default {
       <div class="pack-bas-infos">
         <div class="pack-prix-note">
           <p class="pack-prix">
-            À partir de <strong>{{ pack.prixJour }} DT</strong> <span class="texte-petit">/ jour</span>
+            À partir de
+            <span v-if="pack.enPromotion && pack.prixOriginal" class="prix-barre">{{ pack.prixOriginal }} DT</span>
+            <strong>{{ pack.prixJour }} DT</strong> <span class="texte-petit">/ jour</span>
           </p>
           <p v-if="noteMoyenne !== null" class="pack-note" :aria-label="'Note ' + noteMoyenne + ' sur 5'">
             <span class="etoile" aria-hidden="true">★</span> {{ noteMoyenne }} ({{ avisPack.length }})

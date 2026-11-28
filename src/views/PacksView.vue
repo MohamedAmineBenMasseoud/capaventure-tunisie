@@ -30,6 +30,12 @@ export default {
     }
   },
   methods: {
+    nombreParCategorie(categorie) {
+      if (categorie === 'Tous') {
+        return this.packs.length
+      }
+      return this.packs.filter((p) => p.categorie === categorie).length
+    },
     reinitialiserFiltres() {
       this.recherche = ''
       this.categorieActive = 'Tous'
@@ -71,6 +77,12 @@ export default {
 </script>
 
 <template>
+  <nav class="fil-ariane" aria-label="Fil d'Ariane">
+    <RouterLink to="/">Accueil</RouterLink>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Packs</span>
+  </nav>
+
   <section class="section">
     <div class="section-entete entete-avec-action">
       <div>
@@ -90,7 +102,7 @@ export default {
       </button>
     </div>
 
-    <div class="filtres-modernes">
+    <div class="filtres-modernes filtres-toolbar-carte">
       <div class="filtres-haut">
         <div class="recherche-pill">
           <svg class="recherche-icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -132,8 +144,10 @@ export default {
           :class="{ actif: categorieActive === cat }"
           @click="categorieActive = cat"
         >
-          {{ cat }}
+          {{ cat }} ({{ nombreParCategorie(cat) }})
         </button>
+
+        <span class="filtres-separateur" aria-hidden="true"></span>
 
         <label class="chip-filtre chip-promo" :class="{ actif: seulementPromo }">
           <input type="checkbox" v-model="seulementPromo" class="sr-only-check" />

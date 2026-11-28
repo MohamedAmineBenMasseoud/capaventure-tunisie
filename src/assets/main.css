@@ -1564,6 +1564,14 @@ label.inline,
   color: var(--couleur-primaire-fonce);
 }
 
+.prix-barre {
+  color: var(--couleur-texte-doux);
+  text-decoration: line-through;
+  font-size: 0.85rem;
+  margin-left: 4px;
+  margin-right: 6px;
+}
+
 .pack-prix-detail {
   margin: var(--espace-2) 0 0;
   font-size: 1.15rem;
@@ -1644,6 +1652,14 @@ label.inline,
   margin-bottom: var(--espace-5);
 }
 
+.filtres-toolbar-carte {
+  background-color: var(--couleur-surface);
+  border: 1px solid rgba(214, 206, 190, 0.7);
+  border-radius: 20px;
+  padding: var(--espace-4);
+  box-shadow: 0 6px 22px rgba(31, 41, 36, 0.06);
+}
+
 .filtres-haut {
   display: flex;
   flex-direction: column;
@@ -1657,10 +1673,36 @@ label.inline,
 }
 
 .select-pilule {
+  appearance: none;
+  -webkit-appearance: none;
   border-radius: var(--rayon-pill) !important;
   padding-left: var(--espace-4) !important;
-  padding-right: var(--espace-4) !important;
+  padding-right: 38px !important;
+  background-color: var(--couleur-sable);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23425049' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  cursor: pointer;
   flex: 1 1 180px;
+}
+
+.filtres-separateur {
+  display: none;
+  width: 1px;
+  height: 26px;
+  background-color: var(--couleur-bordure);
+  margin: 0 var(--espace-1);
+}
+
+@media (min-width: 600px) {
+  .filtres-separateur {
+    display: inline-block;
+    align-self: center;
+  }
+
+  .chip-promo {
+    margin-left: auto;
+  }
 }
 
 @media (min-width: 900px) {
@@ -1750,6 +1792,16 @@ label.inline,
   background-color: var(--couleur-primaire);
   color: #ffffff;
   border-color: var(--couleur-primaire);
+}
+
+.chip-promo {
+  border-color: rgba(179, 71, 32, 0.35);
+  background-color: var(--couleur-accent-clair);
+  color: var(--couleur-accent);
+}
+
+.chip-promo:hover {
+  background-color: #f8dfd5;
 }
 
 .chip-promo.actif {
