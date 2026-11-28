@@ -33,22 +33,46 @@ export default {
 
 <template>
   <section class="section">
-    <div class="section-entete">
-      <h2>Nos packs ({{ packsFiltres.length }})</h2>
+    <div class="section-entete entete-avec-action">
+      <div>
+        <h2>Nos packs d'aventure</h2>
+        <p class="texte-doux">{{ packsFiltres.length }} {{ packsFiltres.length > 1 ? 'packs disponibles' : 'pack disponible' }}</p>
+      </div>
     </div>
 
-    <div class="filtres">
-      <input
-        type="text"
-        class="champ-controle"
-        v-model="recherche"
-        placeholder="Rechercher un pack..."
-        aria-label="Rechercher un pack"
-      />
-      <label class="case-coche">
-        <input type="checkbox" v-model="seulementPromo" />
-        Promotions seulement
-      </label>
+    <div class="filtres-modernes">
+      <div class="recherche-pill">
+        <svg class="recherche-icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input
+          type="text"
+          class="recherche-champ"
+          v-model="recherche"
+          placeholder="Rechercher un pack (ex: Kayak, Désert, Zaghouan)..."
+          aria-label="Rechercher un pack"
+        />
+      </div>
+
+      <div class="chips-filtres">
+        <button
+          type="button"
+          class="chip-filtre"
+          :class="{ actif: !seulementPromo }"
+          @click="seulementPromo = false"
+        >
+          Tous les packs
+        </button>
+        <button
+          type="button"
+          class="chip-filtre"
+          :class="{ actif: seulementPromo }"
+          @click="seulementPromo = !seulementPromo"
+        >
+          Promotions uniquement
+        </button>
+      </div>
     </div>
 
     <p v-if="packsFiltres.length === 0" class="etat-vide">Aucun pack ne correspond à votre recherche</p>

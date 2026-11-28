@@ -61,7 +61,7 @@ export default {
       return this.variante.places
     },
     caution() {
-      return this.abonneClub ? 'Offerte (membre du club)' : '250 DT'
+      return this.abonneClub ? 'Offerte (membre)' : '250 DT'
     },
   },
 }
@@ -70,26 +70,57 @@ export default {
 <template>
   <section v-if="pack" class="section detail">
     <div class="detail-image">
-      <div class="cadre" :class="{ 'out-of-stock': disponibilite === 0 }">
+      <div class="cadre cadre-immersif" :class="{ 'out-of-stock': disponibilite === 0 }">
+        <RouterLink to="/packs" class="bouton-retour-flottant" aria-label="Retour aux packs">
+          ← Packs
+        </RouterLink>
+
         <img :src="image" :alt="titreComplet" width="800" height="520" @error="imageParDefaut" />
+
+        <div class="miniatures-flottantes" aria-label="Aperçu des variantes">
+          <button
+            v-for="(v, index) in pack.variantes"
+            :key="v.id"
+            type="button"
+            class="miniature-btn"
+            :class="{ active: index === indexVariante }"
+            :aria-label="'Voir variante ' + v.nom"
+            @click="choisirVariante(index)"
+            @mouseover="choisirVariante(index)"
+          >
+            <img :src="v.image" :alt="v.nom" width="80" height="52" @error="imageParDefaut" />
+          </button>
+        </div>
       </div>
+
       <a :href="pack.lienGuide" target="_blank" rel="noopener noreferrer" class="bouton bouton-lien">
-        Consulter le guide d'utilisation
+        Consulter le guide d'utilisation →
       </a>
     </div>
 
-    <div class="detail-info carte">
+    <div class="detail-info carte carte-moderne">
       <div class="section-entete">
         <span v-if="pack.enPromotion" class="badge badge-promo">PACK EN PROMO</span>
-        <h2>{{ titreComplet }}</h2>
-        <p class="texte-doux">{{ pack.description }}</p>
+        <h2>{{ pack.titre }}</h2>
+        <p class="texte-doux">{{ variante.nom }} — {{ pack.description }}</p>
       </div>
 
-      <p v-if="disponibilite > 10" class="ok">Places disponibles : {{ disponibilite }}</p>
-      <p v-else-if="disponibilite > 0" class="warn">Dernières places : {{ disponibilite }}</p>
-      <p v-else class="rupture">Complet</p>
-
-      <p><strong>Caution :</strong> {{ caution }}</p>
+      <div class="carte-confiance">
+        <div class="confiance-bloc">
+          <span v-if="disponibilite > 10" class="confiance-valeur ok">{{ disponibilite }}</span>
+          <span v-else-if="disponibilite > 0" class="confiance-valeur warn">{{ disponibilite }}</span>
+          <span v-else class="confiance-valeur rupture">0</span>
+          <span class="confiance-label">Places</span>
+        </div>
+        <div class="confiance-bloc">
+          <span class="confiance-valeur">{{ caution }}</span>
+          <span class="confiance-label">Caution</span>
+        </div>
+        <div class="confiance-bloc">
+          <span class="confiance-valeur">{{ pack.equipements.length }}</span>
+          <span class="confiance-label">Équipements</span>
+        </div>
+      </div>
 
       <div class="champ">
         <h3>Équipements inclus</h3>
@@ -97,17 +128,20 @@ export default {
       </div>
 
       <div class="champ">
-        <h3>Variantes</h3>
+        <h3>Variante choisie : {{ variante.nom }}</h3>
         <div class="pastilles">
-          <div
-            v-for="(variante, index) in pack.variantes"
-            :key="variante.id"
+          <button
+            v-for="(v, index) in pack.variantes"
+            :key="v.id"
+            type="button"
             class="pastille"
             :class="{ active: index === indexVariante }"
-            :style="{ backgroundColor: variante.couleur }"
-            :title="variante.nom"
+            :style="{ backgroundColor: v.couleur }"
+            :title="v.nom"
+            :aria-label="'Variante ' + v.nom"
+            @click="choisirVariante(index)"
             @mouseover="choisirVariante(index)"
-          ></div>
+          ></button>
         </div>
       </div>
 
@@ -120,8 +154,10 @@ export default {
       </div>
 
       <div class="actions">
-        <button class="bouton" :disabled="disponibilite === 0" @click="reserver">Réserver ce pack</button>
-        <button class="bouton secondaire" @click="annuler">Annuler la réservation</button>
+        <button class="bouton bouton-pill" :disabled="disponibilite === 0" @click="reserver">
+          Réserver ce pack
+        </button>
+        <button class="bouton secondaire bouton-pill" @click="annuler">Annuler la réservation</button>
       </div>
     </div>
   </section>
@@ -129,6 +165,6 @@ export default {
   <section v-else class="section etat-vide">
     <h2>Pack introuvable</h2>
     <p>Le pack demandé n'existe pas ou n'est plus disponible.</p>
-    <RouterLink to="/packs" class="bouton">Retour aux packs</RouterLink>
+    <RouterLink to="/packs" class="bouton bouton-pill">Retour aux packs</RouterLink>
   </section>
 </template>

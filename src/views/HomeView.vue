@@ -1,6 +1,11 @@
 <script>
+import PackCard from '@/components/PackCard.vue'
+
 export default {
   name: 'HomeView',
+  components: {
+    PackCard,
+  },
   inheritAttrs: false,
   props: {
     agence: {
@@ -39,6 +44,9 @@ export default {
   computed: {
     nbPromos() {
       return this.packs.filter((p) => p.enPromotion).length
+    },
+    packsVedettes() {
+      return this.packs.slice(0, 3)
     },
   },
   methods: {
@@ -91,6 +99,20 @@ export default {
         <h3>{{ avantage.titre }}</h3>
         <p class="texte-doux">{{ avantage.texte }}</p>
       </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="entete-avec-action section-entete">
+      <div>
+        <h2>Packs populaires</h2>
+        <p class="texte-doux">Nos sélections les plus demandées cette saison</p>
+      </div>
+      <RouterLink to="/packs" class="bouton-cercle" aria-label="Voir tous les packs">→</RouterLink>
+    </div>
+
+    <div class="grille">
+      <PackCard v-for="pack in packsVedettes" :key="pack.id" :pack="pack" />
     </div>
   </section>
 </template>

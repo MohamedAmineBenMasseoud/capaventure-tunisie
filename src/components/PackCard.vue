@@ -33,20 +33,36 @@ export default {
         loading="lazy"
         @error="imageParDefaut"
       />
-      <span v-if="pack.enPromotion" class="promo-badge">PROMO</span>
+      <span v-if="pack.enPromotion" class="promo-badge">Promo</span>
+      <span v-else-if="placesTotales === 0" class="badge badge-complet badge-flottant">Complet</span>
     </div>
 
     <div class="carte-corps">
       <h3>{{ pack.titre }}</h3>
-      <p class="texte-doux">{{ pack.description }}</p>
+      <p class="texte-doux texte-resume">{{ pack.description }}</p>
 
-      <p v-if="placesTotales > 10" class="ok">Places disponibles : {{ placesTotales }}</p>
-      <p v-else-if="placesTotales > 0" class="warn">Dernières places : {{ placesTotales }}</p>
-      <p v-else class="rupture">Complet</p>
+      <div class="carte-stats">
+        <div class="stat-item">
+          <span class="stat-valeur" :class="placesTotales > 10 ? 'ok' : placesTotales > 0 ? 'warn' : 'rupture'">
+            {{ placesTotales }}
+          </span>
+          <span class="stat-label">{{ placesTotales > 1 ? 'Places' : 'Place' }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-valeur">{{ pack.variantes.length }}</span>
+          <span class="stat-label">{{ pack.variantes.length > 1 ? 'Variantes' : 'Variante' }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-valeur">{{ pack.equipements.length }}</span>
+          <span class="stat-label">Inclus</span>
+        </div>
+      </div>
     </div>
 
     <div class="carte-pied">
-      <RouterLink :to="{ name: 'pack', params: { id: pack.id } }" class="bouton">Voir le pack</RouterLink>
+      <RouterLink :to="{ name: 'pack', params: { id: pack.id } }" class="bouton bouton-pill">
+        Voir le pack
+      </RouterLink>
     </div>
   </article>
 </template>
