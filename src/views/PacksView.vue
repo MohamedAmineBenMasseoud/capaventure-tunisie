@@ -27,7 +27,30 @@ export default {
       prixMax: 0,
       seulementPromo: false,
       tri: 'pertinence',
+      menuTarifOuvert: false,
+      menuTriOuvert: false,
+      optionsTarif: [
+        { valeur: 0, libelle: 'Tous les tarifs' },
+        { valeur: 60, libelle: "Jusqu'à 60 DT / jour" },
+        { valeur: 75, libelle: "Jusqu'à 75 DT / jour" },
+        { valeur: 90, libelle: "Jusqu'à 90 DT / jour" },
+      ],
+      optionsTri: [
+        { valeur: 'pertinence', libelle: 'Tri : Pertinence' },
+        { valeur: 'prix-asc', libelle: 'Prix croissant' },
+        { valeur: 'prix-desc', libelle: 'Prix décroissant' },
+        { valeur: 'nom-az', libelle: 'Nom A-Z' },
+      ],
     }
+  },
+  // Ferme les menus déroulants au clic à l'extérieur ou avec la touche Échap
+  mounted() {
+    window.addEventListener('click', this.fermerMenusSurClic)
+    window.addEventListener('keydown', this.fermerMenusSurEchap)
+  },
+  beforeUnmount() {
+    window.removeEventListener('click', this.fermerMenusSurClic)
+    window.removeEventListener('keydown', this.fermerMenusSurEchap)
   },
   methods: {
     nombreParCategorie(categorie) {
@@ -36,15 +59,53 @@ export default {
       }
       return this.packs.filter((p) => p.categorie === categorie).length
     },
+    basculerMenuTarif() {
+      this.menuTriOuvert = false
+      this.menuTarifOuvert = !this.menuTarifOuvert
+    },
+    basculerMenuTri() {
+      this.menuTarifOuvert = false
+      this.menuTriOuvert = !this.menuTriOuvert
+    },
+    choisirTarif(valeur) {
+      this.prixMax = valeur
+      this.menuTarifOuvert = false
+    },
+    choisirTri(valeur) {
+      this.tri = valeur
+      this.menuTriOuvert = false
+    },
+    fermerMenusSurClic(event) {
+      if (!event.target.closest('.dropdown-custom')) {
+        this.menuTarifOuvert = false
+        this.menuTriOuvert = false
+      }
+    },
+    fermerMenusSurEchap(event) {
+      if (event.key === 'Escape') {
+        this.menuTarifOuvert = false
+        this.menuTriOuvert = false
+      }
+    },
     reinitialiserFiltres() {
       this.recherche = ''
       this.categorieActive = 'Tous'
       this.prixMax = 0
       this.seulementPromo = false
       this.tri = 'pertinence'
+      this.menuTarifOuvert = false
+      this.menuTriOuvert = false
     },
   },
   computed: {
+    libelleTarifActif() {
+      const option = this.optionsTarif.find((o) => o.valeur === this.prixMax)
+      return option ? option.libelle : 'Tous les tarifs'
+    },
+    libelleTriActif() {
+      const option = this.optionsTri.find((o) => o.valeur === this.tri)
+      return option ? option.libelle : 'Tri : Pertinence'
+    },
     // Filtre puis trie une copie du tableau d'origine pour ne jamais le muter
     packsFiltres() {
       const motCle = this.recherche.trim().toLowerCase()
@@ -113,19 +174,81 @@ export default {
         </div>
 
         <div class="filtres-selects">
-          <select class="champ-controle select-pilule" v-model.number="prixMax" aria-label="Budget maximum par jour">
-            <option :value="0">Tous les tarifs</option>
-            <option :value="60">Jusqu'à 60 DT / jour</option>
-            <option :value="75">Jusqu'à 75 DT / jour</option>
-            <option :value="90">Jusqu'à 90 DT / jour</option>
-          </select>
+          <!-- Menu déroulant personnalisé : Tarif -->
+          <div class="dropdown-custom">
+            <button
+              type="button"
+              class="dropdown-bouton"
+              :class="{ actif: prixMax !== 0, ouvert: menuTarifOuvert }"
+              :aria-expanded="menuTarifOuvert"
+              aria-haspopup="listbox"
+              @click.stop="basculerMenuTarif"
+            >
+              <span>{{ libelleTarifActif }}</span>
+              <svg class="dropdown-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
 
-          <select class="champ-controle select-pilule" v-model="tri" aria-label="Trier les packs">
-            <option value="pertinence">Tri : Pertinence</option>
-            <option value="prix-asc">Prix croissant</option>
-            <option value="prix-desc">Prix décroissant</option>
-            <option value="nom-az">Nom A-Z</option>
-          </select>
+            <Transition name="dropdown-pop">
+              <ul v-if="menuTarifOuvert" class="dropdown-liste" role="listbox" aria-label="Budget maximum par jour">
+                <li
+                  v-for="opt in optionsTarif"
+                  :key="opt.valeur"
+                  role="option"
+                  :aria-selected="prixMax === opt.valeur"
+                >
+                  <button
+                    type="button"
+                    class="dropdown-option"
+                    :class="{ selectionne: prixMax === opt.valeur }"
+                    @click="choisirTarif(opt.valeur)"
+                  >
+                    <span>{{ opt.libelle }}</span>
+                    <span v-if="prixMax === opt.valeur" class="dropdown-check" aria-hidden="true">✓</span>
+                  </button>
+                </li>
+              </ul>
+            </Transition>
+          </div>
+
+          <!-- Menu déroulant personnalisé : Tri -->
+          <div class="dropdown-custom">
+            <button
+              type="button"
+              class="dropdown-bouton"
+              :class="{ actif: tri !== 'pertinence', ouvert: menuTriOuvert }"
+              :aria-expanded="menuTriOuvert"
+              aria-haspopup="listbox"
+              @click.stop="basculerMenuTri"
+            >
+              <span>{{ libelleTriActif }}</span>
+              <svg class="dropdown-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+
+            <Transition name="dropdown-pop">
+              <ul v-if="menuTriOuvert" class="dropdown-liste" role="listbox" aria-label="Trier les packs">
+                <li
+                  v-for="opt in optionsTri"
+                  :key="opt.valeur"
+                  role="option"
+                  :aria-selected="tri === opt.valeur"
+                >
+                  <button
+                    type="button"
+                    class="dropdown-option"
+                    :class="{ selectionne: tri === opt.valeur }"
+                    @click="choisirTri(opt.valeur)"
+                  >
+                    <span>{{ opt.libelle }}</span>
+                    <span v-if="tri === opt.valeur" class="dropdown-check" aria-hidden="true">✓</span>
+                  </button>
+                </li>
+              </ul>
+            </Transition>
+          </div>
         </div>
       </div>
 
