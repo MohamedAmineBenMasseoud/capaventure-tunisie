@@ -242,7 +242,7 @@ export default {
     <div v-if="menuOuvert" class="menu-mobile-fond" @click.self="menuOuvert = false">
       <nav id="menu-mobile-secondaire" class="menu-mobile-panneau" aria-label="Menu secondaire">
         <div class="menu-groupe">
-          <p class="menu-groupe-titre">CapAventure</p>
+          <p class="menu-groupe-titre">Informations</p>
           <RouterLink to="/avis" class="menu-lien-secondaire">
             <span>Avis clients</span>
             <span class="badge badge-categorie">{{ reviews.length }}</span>
@@ -261,14 +261,27 @@ export default {
           <p class="club-promo-texte">
             Rejoignez le club CapAventure et profitez de la caution offerte et de privilèges exclusifs.
           </p>
-          <button
-            type="button"
-            class="bouton bouton-pill"
-            :class="abonneClub ? 'secondaire' : 'bouton-accent'"
-            @click="abonneClub = !abonneClub"
-          >
-            {{ abonneClub ? 'Avantages club activés (Quitter)' : 'Rejoindre le club →' }}
-          </button>
+          <div class="club-promo-actions">
+            <RouterLink v-if="abonneClub" to="/panier" class="bouton bouton-pill">
+              Voir mes avantages
+            </RouterLink>
+            <button
+              v-else
+              type="button"
+              class="bouton bouton-pill bouton-accent"
+              @click="abonneClub = true"
+            >
+              Rejoindre le club →
+            </button>
+            <button
+              v-if="abonneClub"
+              type="button"
+              class="club-quitter-lien"
+              @click="abonneClub = false"
+            >
+              Quitter le club
+            </button>
+          </div>
         </div>
       </nav>
     </div>
@@ -328,11 +341,19 @@ export default {
       <span v-if="panier.length > 0" class="dock-compteur">{{ panier.length }}</span>
       <span>Panier</span>
     </RouterLink>
-    <RouterLink to="/contact" class="dock-lien dock-accent">
+    <button
+      type="button"
+      class="dock-lien dock-menu"
+      :aria-expanded="menuOuvert"
+      aria-controls="menu-mobile-secondaire"
+      @click="menuOuvert = !menuOuvert"
+    >
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="18" x2="21" y2="18" />
       </svg>
-      <span>Contact</span>
-    </RouterLink>
+      <span>Menu</span>
+    </button>
   </nav>
 </template>

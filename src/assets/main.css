@@ -351,11 +351,11 @@ p:last-child {
   background-color: var(--couleur-surface);
   border-bottom: 1px solid var(--couleur-bordure);
   border-radius: 0 0 24px 24px;
-  padding: var(--espace-5) var(--espace-4) var(--espace-6);
+  padding: var(--espace-4) var(--espace-4) var(--espace-5);
   box-shadow: var(--ombre-lg);
   display: flex;
   flex-direction: column;
-  gap: var(--espace-5);
+  gap: var(--espace-4);
   max-height: calc(100vh - 84px);
   overflow-y: auto;
 }
@@ -434,6 +434,29 @@ p:last-child {
   font-size: var(--taille-petit);
   color: var(--couleur-texte-doux);
   margin: 0 0 var(--espace-2);
+}
+
+.club-promo-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--espace-2);
+}
+
+.club-quitter-lien {
+  align-self: center;
+  background: transparent;
+  border: none;
+  padding: var(--espace-1) var(--espace-2);
+  font-family: inherit;
+  font-size: 0.8rem;
+  color: var(--couleur-texte-doux);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.club-quitter-lien:hover {
+  color: var(--couleur-erreur);
 }
 
 /* Animation d'ouverture / fermeture du menu overlay */
@@ -1463,11 +1486,15 @@ label.inline,
   gap: 2px;
   min-height: 48px;
   padding: 6px 4px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
   border-radius: var(--rayon-pill);
   color: var(--couleur-texte-doux);
   text-decoration: none;
   font-size: 0.7rem;
   font-weight: 600;
+  cursor: pointer;
   transition: background-color var(--transition-rapide), color var(--transition-rapide);
 }
 
