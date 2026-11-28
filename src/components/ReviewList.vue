@@ -18,23 +18,49 @@ export default {
       const pack = this.packs.find((p) => p.id === packId)
       return pack ? pack.titre : ''
     },
+    initiales(nom) {
+      const mots = nom.trim().split(/\s+/).filter(Boolean)
+      if (mots.length === 0) {
+        return '?'
+      }
+      if (mots.length === 1) {
+        return mots[0].slice(0, 2).toUpperCase()
+      }
+      return (mots[0][0] + mots[mots.length - 1][0]).toUpperCase()
+    },
+    classeNote(note) {
+      if (note >= 4) return 'ok'
+      if (note === 3) return 'faible'
+      return 'bas'
+    },
   },
 }
 </script>
 
 <template>
   <div class="liste-avis">
-    <h3>Commentaires ({{ reviews.length }})</h3>
     <ul>
-      <li v-for="(review, index) in reviews" :key="index">
+      <li v-for="(review, index) in reviews" :key="index" class="carte-avis">
         <div class="avis-entete">
-          <strong>{{ review.nom }}</strong>
-          <span class="badge badge-categorie">{{ review.note }}/5 ★</span>
+          <div class="avis-auteur-bloc">
+            <span class="avis-avatar" aria-hidden="true">{{ initiales(review.nom) }}</span>
+            <div class="avis-auteur-infos">
+              <strong>{{ review.nom }}</strong>
+              <span v-if="packs.length > 0 && titrePack(review.packId)" class="avis-pack-badge">
+                {{ titrePack(review.packId) }}
+              </span>
+            </div>
+          </div>
+
+          <div class="avis-note-bloc">
+            <span class="avis-etoiles-dorees" :aria-label="review.note + ' étoiles sur 5'">
+              <span v-for="n in 5" :key="n" :class="{ vide: n > review.note }">★</span>
+            </span>
+            <span class="avis-note-pill" :class="classeNote(review.note)">{{ review.note }}/5</span>
+          </div>
         </div>
-        <p v-if="packs.length > 0 && titrePack(review.packId)" class="texte-petit">
-          Pack : {{ titrePack(review.packId) }}
-        </p>
-        <p style="margin-top: 0.5rem">{{ review.avis }}</p>
+
+        <p class="avis-commentaire">{{ review.avis }}</p>
       </li>
     </ul>
   </div>
