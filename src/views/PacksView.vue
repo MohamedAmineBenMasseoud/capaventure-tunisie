@@ -264,8 +264,6 @@ export default {
           {{ cat }} ({{ nombreParCategorie(cat) }})
         </button>
 
-        <span class="filtres-separateur" aria-hidden="true"></span>
-
         <label class="chip-filtre chip-promo" :class="{ actif: seulementPromo }">
           <input type="checkbox" v-model="seulementPromo" class="sr-only-check" />
           Promotions seulement

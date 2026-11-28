@@ -1804,20 +1804,7 @@ label.inline,
   transform: translateY(-6px);
 }
 
-.filtres-separateur {
-  display: none;
-  width: 1px;
-  height: 26px;
-  background-color: var(--couleur-bordure);
-  margin: 0 var(--espace-1);
-}
-
 @media (min-width: 600px) {
-  .filtres-separateur {
-    display: inline-block;
-    align-self: center;
-  }
-
   .chip-promo {
     margin-left: auto;
   }
