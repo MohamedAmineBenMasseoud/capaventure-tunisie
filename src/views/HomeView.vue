@@ -100,7 +100,7 @@ export default {
 
   <section class="section section-piliers">
     <div class="piliers-entete">
-      <h2>Pourquoi choisir {{ agence }} ?</h2>
+      <h2>Pourquoi choisir {{ agence }}&nbsp;?</h2>
       <p class="texte-doux">
         Notre approche place la sécurité, la fiabilité du matériel et l'autonomie au centre de chaque expédition.
       </p>
