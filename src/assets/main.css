@@ -2946,14 +2946,32 @@ label.inline,
   color: var(--couleur-primaire-fonce);
 }
 
-.gear-card-pied {
+.gear-card-pied-bloc {
   margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+}
+
+.gear-card-pied {
   padding-top: var(--espace-3);
   border-top: 1px solid var(--couleur-sable-fonce);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--espace-2);
+}
+
+.panier-icone-equipement {
+  width: 88px;
+  height: 62px;
+  border-radius: 12px;
+  background-color: var(--couleur-primaire-clair);
+  color: var(--couleur-primaire-fonce);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .stepper-pill {

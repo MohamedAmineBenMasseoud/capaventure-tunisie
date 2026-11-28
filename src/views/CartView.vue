@@ -14,6 +14,12 @@ export default {
       type: Array,
       required: true,
     },
+    inventaire: {
+      type: Array,
+      default() {
+        return []
+      },
+    },
     panier: {
       type: Array,
       required: true,
@@ -41,7 +47,7 @@ export default {
   },
   computed: {
     toutesVariantes() {
-      return this.packs.flatMap((p) =>
+      const variantesPacks = this.packs.flatMap((p) =>
         p.variantes.map((v) => ({
           id: v.id,
           nom: v.nom,
@@ -49,10 +55,21 @@ export default {
           places: v.places,
           packTitre: p.titre,
           prixJour: p.prixJour,
+          estEquipement: false,
         }))
       )
+      const articlesEquipement = this.inventaire.map((a) => ({
+        id: a.id,
+        nom: 'Équipement individuel',
+        image: '',
+        places: a.stock,
+        packTitre: a.equipement,
+        prixJour: a.prixJour,
+        estEquipement: true,
+      }))
+      return [...variantesPacks, ...articlesEquipement]
     },
-    // Regroupe les variantes identiques du panier avec leur quantité
+    // Regroupe les variantes et équipements identiques du panier avec leur quantité
     lignes() {
       const comptes = {}
       for (const id of this.panier) {
@@ -69,6 +86,7 @@ export default {
             packTitre: variante.packTitre,
             nom: variante.nom,
             image: variante.image,
+            estEquipement: variante.estEquipement,
             prixJour: variante.prixJour,
             placesDisponibles: variante.places,
             quantite: Math.min(comptes[idStr], variante.places),
@@ -174,7 +192,14 @@ export default {
           <ul class="liste-panier-moderne">
             <li v-for="ligne in lignes" :key="ligne.id" class="panier-article">
               <div class="panier-article-gauche">
+                <div v-if="ligne.estEquipement" class="panier-icone-equipement" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 20h20L12 4 2 20z" />
+                    <path d="M9 20l3-6 3 6" />
+                  </svg>
+                </div>
                 <img
+                  v-else
                   :src="ligne.image"
                   :alt="ligne.packTitre + ' - ' + ligne.nom"
                   width="96"

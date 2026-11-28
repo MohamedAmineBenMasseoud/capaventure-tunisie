@@ -27,13 +27,19 @@ export default {
   },
   methods: {
     ajouterAuPanier(id) {
-      // Vérifie que la quantité dans le panier ne dépasse pas les places disponibles
+      // Vérifie les places disponibles (pack variante ou article de matériel)
       let placesMax = 0
       for (const pack of this.packs) {
         const variante = pack.variantes.find((v) => v.id === id)
         if (variante) {
           placesMax = variante.places
           break
+        }
+      }
+      if (placesMax === 0) {
+        const article = this.inventaire.find((a) => a.id === id)
+        if (article) {
+          placesMax = article.stock
         }
       }
       const dejaDansPanier = this.panier.filter((itemId) => itemId === id).length
@@ -52,13 +58,21 @@ export default {
     },
     creerReservation(reservation) {
       this.reservations.unshift(reservation)
-      // Déduit les places réservées des variantes correspondantes
+      // Déduit les places réservées des variantes et du matériel individuel
       for (const ligne of reservation.lignes) {
+        let trouve = false
         for (const pack of this.packs) {
           const variante = pack.variantes.find((v) => v.id === ligne.id)
           if (variante) {
             variante.places = Math.max(0, variante.places - ligne.quantite)
+            trouve = true
             break
+          }
+        }
+        if (!trouve) {
+          const article = this.inventaire.find((a) => a.id === ligne.id)
+          if (article) {
+            article.stock = Math.max(0, article.stock - ligne.quantite)
           }
         }
       }
@@ -70,13 +84,21 @@ export default {
         return
       }
       reservation.statut = 'Annulée'
-      // Restitue les places lors de l'annulation
+      // Restitue les places et stocks lors de l'annulation
       for (const ligne of reservation.lignes) {
+        let trouve = false
         for (const pack of this.packs) {
           const variante = pack.variantes.find((v) => v.id === ligne.id)
           if (variante) {
             variante.places += ligne.quantite
+            trouve = true
             break
+          }
+        }
+        if (!trouve) {
+          const article = this.inventaire.find((a) => a.id === ligne.id)
+          if (article) {
+            article.stock += ligne.quantite
           }
         }
       }

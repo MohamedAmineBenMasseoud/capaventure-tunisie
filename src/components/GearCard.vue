@@ -6,8 +6,12 @@ export default {
       type: Object,
       required: true,
     },
+    quantitePanier: {
+      type: Number,
+      default: 0,
+    },
   },
-  emits: ['increase-stock', 'decrease-stock', 'remove-item'],
+  emits: ['increase-stock', 'decrease-stock', 'remove-item', 'add-to-cart'],
   computed: {
     classeStatut() {
       if (this.article.stock === 0) {
@@ -45,6 +49,9 @@ export default {
     },
     removeItem() {
       this.$emit('remove-item', this.article.id)
+    },
+    addToCart() {
+      this.$emit('add-to-cart', this.article.id)
     },
   },
 }
@@ -106,37 +113,51 @@ export default {
       </p>
     </div>
 
-    <div class="gear-card-pied">
-      <div class="stepper-pill" role="group" :aria-label="'Quantité en stock pour ' + article.equipement">
-        <button
-          type="button"
-          class="stepper-btn"
-          :disabled="article.stock === 0"
-          aria-label="Diminuer le stock"
-          @click="decreaseStock"
-        >
-          −
-        </button>
-        <span class="stepper-valeur">{{ article.stock }}</span>
-        <button
-          type="button"
-          class="stepper-btn"
-          aria-label="Augmenter le stock"
-          @click="increaseStock"
-        >
-          +
+    <div class="gear-card-pied-bloc">
+      <button
+        type="button"
+        class="bouton bouton-pill bouton-pleine-largeur"
+        :disabled="article.stock === 0 || quantitePanier >= article.stock"
+        @click="addToCart"
+      >
+        <template v-if="article.stock === 0">Indisponible</template>
+        <template v-else-if="quantitePanier >= article.stock">Stock max dans le panier ({{ quantitePanier }})</template>
+        <template v-else-if="quantitePanier > 0">Ajouter encore ({{ quantitePanier }} au panier)</template>
+        <template v-else>Ajouter au panier</template>
+      </button>
+
+      <div class="gear-card-pied">
+        <div class="stepper-pill" role="group" :aria-label="'Quantité en stock pour ' + article.equipement">
+          <button
+            type="button"
+            class="stepper-btn"
+            :disabled="article.stock === 0"
+            aria-label="Diminuer le stock"
+            @click="decreaseStock"
+          >
+            −
+          </button>
+          <span class="stepper-valeur">{{ article.stock }}</span>
+          <button
+            type="button"
+            class="stepper-btn"
+            aria-label="Augmenter le stock"
+            @click="increaseStock"
+          >
+            +
+          </button>
+        </div>
+
+        <button type="button" class="bouton-supprimer-doux" @click="removeItem">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+            <path d="M10 11v6M14 11v6" />
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+          </svg>
+          <span>Supprimer</span>
         </button>
       </div>
-
-      <button type="button" class="bouton-supprimer-doux" @click="removeItem">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="3 6 5 6 21 6" />
-          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
-          <path d="M10 11v6M14 11v6" />
-          <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
-        </svg>
-        <span>Supprimer</span>
-      </button>
     </div>
   </article>
 </template>

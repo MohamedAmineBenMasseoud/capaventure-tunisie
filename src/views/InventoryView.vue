@@ -12,8 +12,14 @@ export default {
       type: Array,
       required: true,
     },
+    panier: {
+      type: Array,
+      default() {
+        return []
+      },
+    },
   },
-  emits: ['increase-stock', 'decrease-stock', 'remove-item'],
+  emits: ['increase-stock', 'decrease-stock', 'remove-item', 'reserve-pack'],
   data() {
     return {
       recherche: '',
@@ -77,6 +83,9 @@ export default {
       if (statut === 'Stock faible') return 'faible'
       if (statut === 'Rupture') return 'rupture'
       return ''
+    },
+    quantiteDansPanier(id) {
+      return this.panier.filter((itemId) => itemId === id).length
     },
   },
   computed: {
@@ -238,9 +247,11 @@ export default {
         v-for="article in inventaireFiltre"
         :key="article.id"
         :article="article"
+        :quantite-panier="quantiteDansPanier(article.id)"
         @increase-stock="$emit('increase-stock', $event)"
         @decrease-stock="$emit('decrease-stock', $event)"
         @remove-item="$emit('remove-item', $event)"
+        @add-to-cart="$emit('reserve-pack', $event)"
       />
     </div>
 

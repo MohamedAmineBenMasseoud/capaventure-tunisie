@@ -14,6 +14,12 @@ export default {
       type: Array,
       required: true,
     },
+    inventaire: {
+      type: Array,
+      default() {
+        return []
+      },
+    },
     panier: {
       type: Array,
       required: true,
@@ -53,7 +59,7 @@ export default {
   },
   computed: {
     toutesVariantes() {
-      return this.packs.flatMap((p) =>
+      const variantesPacks = this.packs.flatMap((p) =>
         p.variantes.map((v) => ({
           id: v.id,
           nom: v.nom,
@@ -62,6 +68,14 @@ export default {
           places: v.places,
         }))
       )
+      const articlesEquipement = this.inventaire.map((a) => ({
+        id: a.id,
+        nom: 'Équipement individuel',
+        packTitre: a.equipement,
+        prixJour: a.prixJour,
+        places: a.stock,
+      }))
+      return [...variantesPacks, ...articlesEquipement]
     },
     lignes() {
       const comptes = {}
