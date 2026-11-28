@@ -26,6 +26,22 @@ const router = createRouter({
       component: () => import('../views/CartView.vue'),
     },
     {
+      path: '/reservation',
+      name: 'reservation',
+      component: () => import('../views/ReservationView.vue'),
+    },
+    {
+      path: '/confirmation/:reference',
+      name: 'confirmation',
+      component: () => import('../views/ConfirmationView.vue'),
+      props: true,
+    },
+    {
+      path: '/mes-reservations',
+      name: 'mes-reservations',
+      component: () => import('../views/ReservationsView.vue'),
+    },
+    {
       path: '/avis',
       name: 'avis',
       component: () => import('../views/ReviewsView.vue'),

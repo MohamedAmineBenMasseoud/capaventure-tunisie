@@ -9,6 +9,7 @@ export default {
       abonneClub: true,
       tarifJournalierBase: 75,
       panier: [],
+      reservations: [],
       reviews: [
         {
           packId: 1,
@@ -193,12 +194,58 @@ export default {
   },
   methods: {
     ajouterAuPanier(id) {
-      this.panier.push(id)
+      // Vérifie que la quantité dans le panier ne dépasse pas les places disponibles
+      let placesMax = 0
+      for (const pack of this.packs) {
+        const variante = pack.variantes.find((v) => v.id === id)
+        if (variante) {
+          placesMax = variante.places
+          break
+        }
+      }
+      const dejaDansPanier = this.panier.filter((itemId) => itemId === id).length
+      if (dejaDansPanier < placesMax) {
+        this.panier.push(id)
+      }
     },
     retirerDuPanier(id) {
       const index = this.panier.indexOf(id)
       if (index > -1) {
         this.panier.splice(index, 1)
+      }
+    },
+    basculerMembre() {
+      this.abonneClub = !this.abonneClub
+    },
+    creerReservation(reservation) {
+      this.reservations.unshift(reservation)
+      // Déduit les places réservées des variantes correspondantes
+      for (const ligne of reservation.lignes) {
+        for (const pack of this.packs) {
+          const variante = pack.variantes.find((v) => v.id === ligne.id)
+          if (variante) {
+            variante.places = Math.max(0, variante.places - ligne.quantite)
+            break
+          }
+        }
+      }
+      this.panier = []
+    },
+    annulerReservation(reference) {
+      const reservation = this.reservations.find((r) => r.reference === reference)
+      if (!reservation || reservation.statut === 'Annulée') {
+        return
+      }
+      reservation.statut = 'Annulée'
+      // Restitue les places lors de l'annulation
+      for (const ligne of reservation.lignes) {
+        for (const pack of this.packs) {
+          const variante = pack.variantes.find((v) => v.id === ligne.id)
+          if (variante) {
+            variante.places += ligne.quantite
+            break
+          }
+        }
       }
     },
     ajouterAvis(review) {
@@ -298,6 +345,9 @@ export default {
       <RouterLink to="/">Accueil</RouterLink>
       <RouterLink to="/packs">Packs</RouterLink>
       <RouterLink to="/materiel">Matériel</RouterLink>
+      <RouterLink to="/mes-reservations">
+        Réservations<span v-if="reservations.length > 0"> ({{ reservations.length }})</span>
+      </RouterLink>
       <RouterLink to="/avis">Avis ({{ reviews.length }})</RouterLink>
       <RouterLink to="/contact">Contact</RouterLink>
     </nav>
@@ -334,6 +384,10 @@ export default {
       <nav id="menu-mobile-secondaire" class="menu-mobile-panneau" aria-label="Menu secondaire">
         <div class="menu-groupe">
           <p class="menu-groupe-titre">Informations</p>
+          <RouterLink to="/mes-reservations" class="menu-lien-secondaire">
+            <span>Mes réservations</span>
+            <span class="badge badge-categorie">{{ reservations.length }}</span>
+          </RouterLink>
           <RouterLink to="/avis" class="menu-lien-secondaire">
             <span>Avis clients</span>
             <span class="badge badge-categorie">{{ reviews.length }}</span>
@@ -383,6 +437,7 @@ export default {
       :agence="agence"
       :packs="packs"
       :panier="panier"
+      :reservations="reservations"
       :reviews="reviews"
       :inventaire="inventaire"
       :abonne-club="abonneClub"
@@ -390,6 +445,9 @@ export default {
       :regles-securite="reglesSecurite"
       @reserve-pack="ajouterAuPanier"
       @cancel-pack="retirerDuPanier"
+      @toggle-membre="basculerMembre"
+      @create-reservation="creerReservation"
+      @cancel-reservation="annulerReservation"
       @add-review="ajouterAvis"
       @increase-stock="augmenterStock"
       @decrease-stock="diminuerStock"

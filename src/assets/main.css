@@ -3193,6 +3193,334 @@ label.inline,
   line-height: 1.65;
 }
 
+/* ==========================================================================
+   Panier, Devis, Réservation, Confirmation & Mes Réservations (Tâche 5)
+   ========================================================================== */
+
+.badge-succes {
+  background-color: var(--couleur-succes-fond);
+  color: var(--couleur-succes);
+}
+
+.panier-grille {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espace-5);
+}
+
+.panier-colonne-gauche {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-5);
+}
+
+@media (min-width: 900px) {
+  .panier-grille {
+    grid-template-columns: 1.25fr 0.95fr;
+    align-items: start;
+    gap: var(--espace-6);
+  }
+
+  .carte-devis-sticky {
+    position: sticky;
+    top: 96px;
+  }
+}
+
+.liste-panier-moderne {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+}
+
+.panier-article {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+  padding-bottom: var(--espace-4);
+  border-bottom: 1px solid var(--couleur-sable-fonce);
+}
+
+.panier-article:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.panier-article-gauche {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.panier-miniature {
+  width: 88px;
+  height: 62px;
+  object-fit: cover;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.panier-article-infos {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.panier-prix-unit {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--couleur-primaire-fonce);
+}
+
+.panier-article-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-2);
+  flex-wrap: wrap;
+}
+
+.dates-grille {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espace-3);
+}
+
+@media (min-width: 600px) {
+  .dates-grille {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Toggle switch propre */
+.options-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+  margin-bottom: var(--espace-4);
+}
+
+.toggle-ligne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+  padding: var(--espace-3) var(--espace-4);
+  border-radius: 14px;
+  background-color: var(--couleur-sable);
+  border: 1px solid var(--couleur-sable-fonce);
+}
+
+.toggle-switch {
+  position: relative;
+  width: 50px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--rayon-pill);
+  background-color: #c8c0b0;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--transition-rapide);
+}
+
+.toggle-switch.actif {
+  background-color: var(--couleur-primaire);
+}
+
+.toggle-curseur {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: var(--ombre-sm);
+  transition: transform var(--transition-rapide);
+}
+
+.toggle-switch.actif .toggle-curseur {
+  transform: translateX(22px);
+}
+
+/* Récapitulatif devis */
+.devis-recap-lignes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.devis-ligne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+}
+
+.devis-total {
+  margin-top: 4px;
+  padding-top: var(--espace-3);
+  border-top: 2px solid var(--couleur-sable-fonce);
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--couleur-primaire-fonce);
+}
+
+.liste-recap-compacte {
+  list-style: none;
+  margin: 0 0 var(--espace-4);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.liste-recap-compacte li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-2);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--couleur-sable-fonce);
+}
+
+/* Modes de paiement (radio cartes) */
+.paiement-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espace-2);
+}
+
+@media (min-width: 600px) {
+  .paiement-options {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.paiement-carte {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-2);
+  min-height: 48px;
+  padding: var(--espace-3);
+  border-radius: 12px;
+  border: 1px solid var(--couleur-bordure);
+  background-color: var(--couleur-sable);
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 0;
+  transition: border-color var(--transition-rapide), background-color var(--transition-rapide);
+}
+
+.paiement-carte.actif {
+  background-color: var(--couleur-primaire-clair);
+  border-color: var(--couleur-primaire);
+  color: var(--couleur-primaire-fonce);
+}
+
+/* Confirmation & Mes réservations */
+.confirmation-carte {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.confirmation-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espace-3);
+  padding-bottom: var(--espace-4);
+  border-bottom: 1px solid var(--couleur-sable-fonce);
+}
+
+.confirmation-infos-grille {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espace-4);
+  margin-top: var(--espace-4);
+}
+
+@media (min-width: 600px) {
+  .confirmation-infos-grille {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.confirmation-bloc {
+  background-color: var(--couleur-sable);
+  border-radius: 14px;
+  padding: var(--espace-3) var(--espace-4);
+}
+
+.confirmation-bloc h3 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--couleur-texte-doux);
+  margin-bottom: 6px;
+}
+
+.liste-reservations {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+}
+
+.reservation-carte-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espace-3);
+  padding-bottom: var(--espace-3);
+  border-bottom: 1px solid var(--couleur-sable-fonce);
+}
+
+.reservation-lignes-resume {
+  list-style: none;
+  margin: var(--espace-3) 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.reservation-lignes-resume li {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--taille-petit);
+}
+
+/* Impression propre du reçu (/confirmation/:reference) */
+@media print {
+  body {
+    background: #ffffff;
+    padding-bottom: 0;
+  }
+
+  .site-header,
+  footer,
+  .dock-split-mobile,
+  .bottom-dock-backdrop,
+  .no-print {
+    display: none !important;
+  }
+
+  .carte {
+    box-shadow: none;
+    border-color: #cccccc;
+  }
+}
+
 /* Optimisations spécifiques téléphone (< 600 px) */
 @media (max-width: 599px) {
   .hero-editorial {
