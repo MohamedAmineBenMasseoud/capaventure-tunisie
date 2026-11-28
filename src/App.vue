@@ -1,195 +1,28 @@
 <script>
+import { charger, effacerPrefixe, sauvegarder } from '@/utils/stockage'
+import { creerAvisInitiaux, creerInventaireInitial, creerPacksInitiaux } from '@/data/donneesDemo'
+
 export default {
   name: 'App',
   data() {
     return {
       menuOuvert: false,
+      donneesChargees: false,
+      demandeConfirmationReset: false,
       agence: 'CapAventure Tunisie',
       client: 'Sami',
       abonneClub: true,
       tarifJournalierBase: 75,
       panier: [],
       reservations: [],
-      reviews: [
-        {
-          packId: 1,
-          nom: 'Amine Ben Salah',
-          note: 5,
-          avis: 'Matériel impeccable pour notre trek de 4 jours à Djebel Chambi. Tente ultralégère et très facile à monter.',
-        },
-        {
-          packId: 2,
-          nom: 'Nour Trabelsi',
-          note: 5,
-          avis: 'Super sortie en kayak au Cap Bon, les sacs étanches et les gilets étaient comme neufs.',
-        },
-        {
-          packId: 3,
-          nom: 'Youssef Gharbi',
-          note: 4,
-          avis: 'Bivouac inoubliable à Douz. Le sac de couchage tient vraiment chaud pendant la nuit fraîche du désert.',
-        },
-        {
-          packId: 4,
-          nom: 'Mehdi Khelifi',
-          note: 5,
-          avis: 'Baudriers et longes de via ferrata impeccables pour notre sortie au Djebel Zaghouan.',
-        },
-        {
-          packId: 5,
-          nom: 'Ines Mansouri',
-          note: 5,
-          avis: 'Super week-end sous les chênes-lièges à Aïn Draham, tente spacieuse et réchaud très pratique.',
-        },
-        {
-          packId: 6,
-          nom: 'Sarra Jaziri',
-          note: 4,
-          avis: 'Planche de paddle stable et facile à gonfler sur la plage à Djerba, kit snorkeling complet.',
-        },
-      ],
+      reviews: creerAvisInitiaux(),
       reglesSecurite: [
         'Contrôle obligatoire des mousquetons avant le départ',
         "Pièce d'identité et caution requises",
         'Restitution du matériel propre et inspecté',
       ],
-      packs: [
-        {
-          id: 1,
-          titre: 'Pack Expédition Haute Randonnée',
-          categorie: 'Montagne',
-          prixJour: 85,
-          prixOriginal: 105,
-          niveau: 'Difficile',
-          duree: '3 à 7 jours',
-          description: 'Matériel professionnel certifié pour traversées et expéditions de 3 à 7 jours.',
-          lienGuide: 'https://example.com/guides/haute-randonnee',
-          enPromotion: true,
-          equipements: [
-            'Tente ultralégère 2P',
-            'Matelas thermique R-value 4.5',
-            'Kit secours & balise GPS',
-          ],
-          tailles: ['40 Litres (Court séjour)', '60 Litres (Standard)', '80 Litres (Grande autonomie)'],
-          variantes: [
-            { id: 7001, nom: 'Alpin (Montagne)', couleur: '#0284c7', image: '/images/pack_alpin.jpg', places: 14 },
-            { id: 7002, nom: 'Désert (Sahara)', couleur: '#d97706', image: '/images/pack_trek.jpg', places: 0 },
-            { id: 7003, nom: 'Bivouac Forestier', couleur: '#16a34a', image: '/images/pack_bivouac.jpg', places: 4 },
-          ],
-        },
-        {
-          id: 2,
-          titre: 'Pack Kayak & Mer',
-          categorie: 'Mer',
-          prixJour: 65,
-          niveau: 'Moyen',
-          duree: '1 à 3 jours',
-          description: 'Tout le nécessaire pour explorer les côtes et les lagons en kayak.',
-          lienGuide: 'https://example.com/guides/kayak',
-          enPromotion: false,
-          equipements: ['Kayak 2 places', 'Gilets de sauvetage', 'Sac étanche 30 L'],
-          tailles: ['Taille S', 'Taille M', 'Taille L'],
-          variantes: [
-            { id: 8001, nom: 'Côtier', couleur: '#0891b2', image: '/images/kayak_cotier.jpg', places: 12 },
-            { id: 8002, nom: 'Lagon', couleur: '#7c3aed', image: '/images/kayak_lagon.jpg', places: 3 },
-          ],
-        },
-        {
-          id: 3,
-          titre: 'Pack Désert & Étoiles',
-          categorie: 'Désert',
-          prixJour: 75,
-          prixOriginal: 95,
-          niveau: 'Moyen',
-          duree: '2 à 5 jours',
-          description: 'Bivouac sous les étoiles dans le Sahara tunisien.',
-          lienGuide: 'https://example.com/guides/desert',
-          enPromotion: true,
-          equipements: ['Tente touareg', 'Sac de couchage -5°C', 'Lampe frontale'],
-          tailles: ['Taille unique'],
-          variantes: [
-            { id: 9001, nom: 'Dunes', couleur: '#ca8a04', image: '/images/desert_dunes.jpg', places: 6 },
-            { id: 9002, nom: 'Oasis', couleur: '#15803d', image: '/images/desert_oasis.jpg', places: 0 },
-          ],
-        },
-        {
-          id: 4,
-          titre: 'Pack Escalade & Via Ferrata Zaghouan',
-          categorie: 'Montagne',
-          prixJour: 70,
-          niveau: 'Difficile',
-          duree: '1 à 2 jours',
-          description: 'Équipement certifié UIAA pour les falaises du Djebel Zaghouan et les voies équipées.',
-          lienGuide: 'https://example.com/guides/escalade',
-          enPromotion: false,
-          equipements: [
-            'Baudrier réglable confortable',
-            'Casque ventilé norme EN 12492',
-            'Longe double avec absorbeur',
-            '2 mousquetons à vis',
-          ],
-          tailles: ['Taille S/M', 'Taille L/XL'],
-          variantes: [
-            { id: 4001, nom: 'Falaise Zaghouan', couleur: '#64748b', image: '/images/pack_escalade.jpg', places: 8 },
-            { id: 4002, nom: 'Grande Voie', couleur: '#b34720', image: '/images/pack_trek.jpg', places: 5 },
-          ],
-        },
-        {
-          id: 5,
-          titre: 'Pack Bivouac Forêt de Kroumirie',
-          categorie: 'Montagne',
-          prixJour: 55,
-          prixOriginal: 70,
-          niveau: 'Facile',
-          duree: '2 à 4 jours',
-          description: "Kit complet pour un week-end nature dans les forêts de chênes-lièges d'Aïn Draham.",
-          lienGuide: 'https://example.com/guides/bivouac-kroumirie',
-          enPromotion: true,
-          equipements: [
-            'Tente 3 saisons 2 places',
-            'Sac de couchage confort 5°C',
-            'Matelas autogonflant',
-            'Réchaud compact et popote',
-          ],
-          tailles: ['2 personnes', '3 personnes'],
-          variantes: [
-            { id: 5001, nom: 'Aïn Draham', couleur: '#15803d', image: '/images/pack_kroumirie.jpg', places: 9 },
-            { id: 5002, nom: 'Parc El Feija', couleur: '#ca8a04', image: '/images/pack_bivouac.jpg', places: 4 },
-          ],
-        },
-        {
-          id: 6,
-          titre: 'Pack Paddle & Snorkeling Djerba',
-          categorie: 'Mer',
-          prixJour: 50,
-          niveau: 'Facile',
-          duree: '1 à 3 jours',
-          description: 'Explorez les eaux calmes de Djerba et les criques de Tabarka en toute autonomie.',
-          lienGuide: 'https://example.com/guides/paddle',
-          enPromotion: false,
-          equipements: [
-            "Planche SUP gonflable 10'6",
-            'Pagaie réglable en aluminium',
-            'Leash et pompe double action',
-            'Kit masque et tuba panoramique',
-          ],
-          tailles: ["Standard (jusqu'à 90 kg)", "XL (jusqu'à 120 kg)"],
-          variantes: [
-            { id: 6001, nom: 'Lagon Djerba', couleur: '#0284c7', image: '/images/pack_paddle.jpg', places: 7 },
-            { id: 6002, nom: 'Côte Tabarka', couleur: '#0891b2', image: '/images/kayak_cotier.jpg', places: 3 },
-          ],
-        },
-      ],
-      inventaire: [
-        { id: 101, equipement: 'Tente 4 Saisons Dôme', prixJour: 40, stock: 6 },
-        { id: 102, equipement: 'Kit Harnais & Baudrier', prixJour: 25, stock: 2 },
-        { id: 103, equipement: 'Réchaud Bivouac Gaz', prixJour: 15, stock: 0 },
-        { id: 104, equipement: 'Sac à dos Trek 60 L étanche', prixJour: 18, stock: 8 },
-        { id: 105, equipement: 'Bâtons de randonnée carbone (paire)', prixJour: 10, stock: 12 },
-        { id: 106, equipement: 'Sac de couchage -5°C Grand Froid', prixJour: 22, stock: 5 },
-        { id: 107, equipement: 'Glacière rigide 35 L bivouac', prixJour: 14, stock: 4 },
-        { id: 108, equipement: 'Lampe frontale rechargeable 600 lm', prixJour: 8, stock: 10 },
-      ],
+      packs: creerPacksInitiaux(),
+      inventaire: creerInventaireInitial(),
     }
   },
   methods: {
@@ -274,6 +107,21 @@ export default {
         this.menuOuvert = false
       }
     },
+    reinitialiserDemo() {
+      // Suspend temporairement la sauvegarde automatique pendant la remise à zéro
+      this.donneesChargees = false
+      effacerPrefixe('capaventure:')
+      this.panier = []
+      this.reservations = []
+      this.abonneClub = true
+      this.reviews = creerAvisInitiaux()
+      this.packs = creerPacksInitiaux()
+      this.inventaire = creerInventaireInitial()
+      this.demandeConfirmationReset = false
+      this.$nextTick(() => {
+        this.donneesChargees = true
+      })
+    },
   },
   computed: {
     anneeCourante() {
@@ -289,10 +137,117 @@ export default {
     menuOuvert(ouvert) {
       document.body.style.overflow = ouvert ? 'hidden' : ''
     },
+    // Sauvegarde automatique dans localStorage à chaque modification (après chargement initial)
+    panier: {
+      deep: true,
+      handler(valeur) {
+        if (this.donneesChargees) {
+          sauvegarder('capaventure:panier', valeur)
+        }
+      },
+    },
+    reviews: {
+      deep: true,
+      handler(valeur) {
+        if (this.donneesChargees) {
+          sauvegarder('capaventure:reviews', valeur)
+        }
+      },
+    },
+    reservations: {
+      deep: true,
+      handler(valeur) {
+        if (this.donneesChargees) {
+          sauvegarder('capaventure:reservations', valeur)
+        }
+      },
+    },
+    abonneClub(valeur) {
+      if (this.donneesChargees) {
+        sauvegarder('capaventure:abonneClub', valeur)
+      }
+    },
+    packs: {
+      deep: true,
+      handler(listePacks) {
+        if (!this.donneesChargees) {
+          return
+        }
+        const places = {}
+        for (const pack of listePacks) {
+          for (const v of pack.variantes) {
+            places[v.id] = v.places
+          }
+        }
+        sauvegarder('capaventure:places', places)
+      },
+    },
+    inventaire: {
+      deep: true,
+      handler(listeInventaire) {
+        if (this.donneesChargees) {
+          sauvegarder('capaventure:inventaire', listeInventaire)
+        }
+      },
+    },
   },
-  // Écoute la touche Échap pour fermer le menu mobile
+  // Charge les données sauvegardées depuis localStorage puis active la sauvegarde auto
   mounted() {
     window.addEventListener('keydown', this.gererToucheEchap)
+
+    const panierSauve = charger('capaventure:panier', null)
+    if (Array.isArray(panierSauve)) {
+      this.panier = panierSauve
+    }
+
+    const avisSauves = charger('capaventure:reviews', null)
+    if (Array.isArray(avisSauves)) {
+      this.reviews = avisSauves.map((r) => ({
+        packId: r.packId || 1,
+        nom: r.nom || 'Client',
+        note: Number(r.note) || 5,
+        avis: r.avis || '',
+      }))
+    }
+
+    const reservationsSauvees = charger('capaventure:reservations', null)
+    if (Array.isArray(reservationsSauvees)) {
+      this.reservations = reservationsSauvees.map((res) => ({
+        ...res,
+        statut: res.statut || 'Confirmée',
+        lignes: Array.isArray(res.lignes) ? res.lignes : [],
+      }))
+    }
+
+    const clubSauve = charger('capaventure:abonneClub', null)
+    if (typeof clubSauve === 'boolean') {
+      this.abonneClub = clubSauve
+    }
+
+    const placesSauvees = charger('capaventure:places', null)
+    if (placesSauvees && typeof placesSauvees === 'object') {
+      for (const pack of this.packs) {
+        for (const v of pack.variantes) {
+          if (typeof placesSauvees[v.id] === 'number') {
+            v.places = placesSauvees[v.id]
+          }
+        }
+      }
+    }
+
+    const inventaireSauve = charger('capaventure:inventaire', null)
+    if (Array.isArray(inventaireSauve)) {
+      this.inventaire = inventaireSauve.map((item) => ({
+        id: item.id,
+        equipement: item.equipement || 'Équipement',
+        prixJour: Number(item.prixJour) || 0,
+        stock: Number(item.stock) || 0,
+      }))
+    }
+
+    this.$nextTick(() => {
+      this.donneesChargees = true
+    })
   },
   beforeUnmount() {
     window.removeEventListener('keydown', this.gererToucheEchap)
@@ -525,6 +480,27 @@ export default {
 
     <div class="footer-copyright">
       <p>© {{ anneeCourante }} {{ agence }} — Tous droits réservés.</p>
+
+      <div class="footer-reset-zone">
+        <button
+          v-if="!demandeConfirmationReset"
+          type="button"
+          class="footer-reset-lien"
+          @click="demandeConfirmationReset = true"
+        >
+          Réinitialiser les données de démo
+        </button>
+
+        <div v-else class="footer-reset-confirmation">
+          <span>Effacer les modifications locales ?</span>
+          <button type="button" class="footer-reset-confirmer" @click="reinitialiserDemo">
+            Oui, réinitialiser
+          </button>
+          <button type="button" class="footer-reset-lien" @click="demandeConfirmationReset = false">
+            Annuler
+          </button>
+        </div>
+      </div>
     </div>
   </footer>
 
