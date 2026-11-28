@@ -164,7 +164,9 @@ export default {
 <template>
   <header class="site-header">
     <div class="marque">
-      <h1>{{ agence }}</h1>
+      <RouterLink to="/" class="marque-lien" aria-label="Accueil CapAventure Tunisie">
+        <img src="/logo.png" alt="CapAventure Tunisie" class="logo-site" width="110" height="70" />
+      </RouterLink>
       <p>Bienvenue, {{ client }}</p>
     </div>
 

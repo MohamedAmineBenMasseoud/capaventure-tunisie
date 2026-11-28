@@ -205,6 +205,25 @@ p:last-child {
   color: var(--couleur-primaire-fonce);
 }
 
+.marque {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+}
+
+.marque-lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-radius: var(--rayon-sm);
+}
+
+.logo-site {
+  height: 62px;
+  width: auto;
+  object-fit: contain;
+}
+
 .marque p {
   margin: 0;
   font-size: var(--taille-petit);
