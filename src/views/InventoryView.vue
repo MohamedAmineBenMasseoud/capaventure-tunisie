@@ -171,7 +171,7 @@ export default {
             type="text"
             class="recherche-champ"
             v-model="recherche"
-            placeholder="Rechercher un équipement (ex: Tente, Réchaud, Lampe)..."
+            placeholder="Rechercher un équipement…"
             aria-label="Rechercher un équipement"
           />
         </div>

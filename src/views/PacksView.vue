@@ -168,7 +168,7 @@ export default {
             type="text"
             class="recherche-champ"
             v-model="recherche"
-            placeholder="Rechercher un pack (ex: Kayak, Désert, Zaghouan)..."
+            placeholder="Rechercher un pack…"
             aria-label="Rechercher un pack"
           />
         </div>
