@@ -77,12 +77,6 @@ export default {
 </script>
 
 <template>
-  <nav class="fil-ariane" aria-label="Fil d'Ariane">
-    <RouterLink to="/">Accueil</RouterLink>
-    <span aria-hidden="true">/</span>
-    <span aria-current="page">Packs</span>
-  </nav>
-
   <section class="section">
     <div class="section-entete entete-avec-action">
       <div>
