@@ -1,5 +1,6 @@
 <script>
 import PackCard from '@/components/PackCard.vue'
+import { cheminAsset } from '@/utils/assets'
 
 export default {
   name: 'HomeView',
@@ -97,11 +98,14 @@ export default {
     materielApercu() {
       return (this.inventaire || []).slice(0, 3)
     },
+    heroImageUrl() {
+      return cheminAsset('images/hero_tunisie.jpg')
+    },
   },
   methods: {
     imageParDefaut(event) {
       if (!event.target.src.includes('placeholder.svg')) {
-        event.target.src = '/images/placeholder.svg'
+        event.target.src = cheminAsset('images/placeholder.svg')
       }
     },
     placesTotalesPack(pack) {
@@ -146,7 +150,7 @@ export default {
   <div class="accueil-mobile">
     <div class="mobile-hero-bandeau">
       <div class="mobile-hero-photo" aria-hidden="true">
-        <img src="/images/hero_tunisie.jpg" alt="" width="1600" height="900" @error="imageParDefaut" />
+        <img :src="heroImageUrl" alt="" width="1600" height="900" @error="imageParDefaut" />
       </div>
 
       <!-- Catégories en pilules défilantes -->
@@ -375,7 +379,7 @@ export default {
   <div class="accueil-desktop">
     <section class="hero-cinema section" aria-label="Présentation CapAventure Tunisie">
       <img
-        src="/images/hero_tunisie.jpg"
+        :src="heroImageUrl"
         alt="Randonneurs face aux montagnes et vallées de Tunisie au lever du soleil"
         class="hero-cinema-img"
         width="1600"

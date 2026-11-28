@@ -1,4 +1,5 @@
 // Données de démonstration d'origine pour CapAventure Tunisie
+import { cheminAsset } from '@/utils/assets'
 
 export function creerAvisInitiaux() {
   return [
@@ -61,9 +62,9 @@ export function creerPacksInitiaux() {
       ],
       tailles: ['40 Litres (Court séjour)', '60 Litres (Standard)', '80 Litres (Grande autonomie)'],
       variantes: [
-        { id: 7001, nom: 'Alpin (Montagne)', couleur: '#0284c7', image: '/images/pack_alpin.jpg', places: 14 },
-        { id: 7002, nom: 'Désert (Sahara)', couleur: '#d97706', image: '/images/pack_trek.jpg', places: 0 },
-        { id: 7003, nom: 'Bivouac Forestier', couleur: '#16a34a', image: '/images/pack_bivouac.jpg', places: 4 },
+        { id: 7001, nom: 'Alpin (Montagne)', couleur: '#0284c7', image: cheminAsset('images/pack_alpin.jpg'), places: 14 },
+        { id: 7002, nom: 'Désert (Sahara)', couleur: '#d97706', image: cheminAsset('images/pack_trek.jpg'), places: 0 },
+        { id: 7003, nom: 'Bivouac Forestier', couleur: '#16a34a', image: cheminAsset('images/pack_bivouac.jpg'), places: 4 },
       ],
     },
     {
@@ -79,8 +80,8 @@ export function creerPacksInitiaux() {
       equipements: ['Kayak 2 places', 'Gilets de sauvetage', 'Sac étanche 30 L'],
       tailles: ['Taille S', 'Taille M', 'Taille L'],
       variantes: [
-        { id: 8001, nom: 'Côtier', couleur: '#0891b2', image: '/images/kayak_cotier.jpg', places: 12 },
-        { id: 8002, nom: 'Lagon', couleur: '#7c3aed', image: '/images/kayak_lagon.jpg', places: 3 },
+        { id: 8001, nom: 'Côtier', couleur: '#0891b2', image: cheminAsset('images/kayak_cotier.jpg'), places: 12 },
+        { id: 8002, nom: 'Lagon', couleur: '#7c3aed', image: cheminAsset('images/kayak_lagon.jpg'), places: 3 },
       ],
     },
     {
@@ -97,8 +98,8 @@ export function creerPacksInitiaux() {
       equipements: ['Tente touareg', 'Sac de couchage -5°C', 'Lampe frontale'],
       tailles: ['Taille unique'],
       variantes: [
-        { id: 9001, nom: 'Dunes', couleur: '#ca8a04', image: '/images/desert_dunes.jpg', places: 6 },
-        { id: 9002, nom: 'Oasis', couleur: '#15803d', image: '/images/desert_oasis.jpg', places: 0 },
+        { id: 9001, nom: 'Dunes', couleur: '#ca8a04', image: cheminAsset('images/desert_dunes.jpg'), places: 6 },
+        { id: 9002, nom: 'Oasis', couleur: '#15803d', image: cheminAsset('images/desert_oasis.jpg'), places: 0 },
       ],
     },
     {
@@ -119,8 +120,8 @@ export function creerPacksInitiaux() {
       ],
       tailles: ['Taille S/M', 'Taille L/XL'],
       variantes: [
-        { id: 4001, nom: 'Falaise Zaghouan', couleur: '#64748b', image: '/images/pack_escalade.jpg', places: 8 },
-        { id: 4002, nom: 'Grande Voie', couleur: '#b34720', image: '/images/pack_trek.jpg', places: 5 },
+        { id: 4001, nom: 'Falaise Zaghouan', couleur: '#64748b', image: cheminAsset('images/pack_escalade.jpg'), places: 8 },
+        { id: 4002, nom: 'Grande Voie', couleur: '#b34720', image: cheminAsset('images/pack_trek.jpg'), places: 5 },
       ],
     },
     {
@@ -142,8 +143,8 @@ export function creerPacksInitiaux() {
       ],
       tailles: ['2 personnes', '3 personnes'],
       variantes: [
-        { id: 5001, nom: 'Aïn Draham', couleur: '#15803d', image: '/images/pack_kroumirie.jpg', places: 9 },
-        { id: 5002, nom: 'Parc El Feija', couleur: '#ca8a04', image: '/images/pack_bivouac.jpg', places: 4 },
+        { id: 5001, nom: 'Aïn Draham', couleur: '#15803d', image: cheminAsset('images/pack_kroumirie.jpg'), places: 9 },
+        { id: 5002, nom: 'Parc El Feija', couleur: '#ca8a04', image: cheminAsset('images/pack_bivouac.jpg'), places: 4 },
       ],
     },
     {
@@ -164,8 +165,8 @@ export function creerPacksInitiaux() {
       ],
       tailles: ["Standard (jusqu'à 90 kg)", "XL (jusqu'à 120 kg)"],
       variantes: [
-        { id: 6001, nom: 'Lagon Djerba', couleur: '#0284c7', image: '/images/pack_paddle.jpg', places: 7 },
-        { id: 6002, nom: 'Côte Tabarka', couleur: '#0891b2', image: '/images/kayak_cotier.jpg', places: 3 },
+        { id: 6001, nom: 'Lagon Djerba', couleur: '#0284c7', image: cheminAsset('images/pack_paddle.jpg'), places: 7 },
+        { id: 6002, nom: 'Côte Tabarka', couleur: '#0891b2', image: cheminAsset('images/kayak_cotier.jpg'), places: 3 },
       ],
     },
   ]

@@ -1,8 +1,9 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  // Utilise le mode hash (#/) pour éviter les erreurs 404 au rechargement sur GitHub Pages
+  history: createWebHashHistory(import.meta.env.BASE_URL),
   // Remonte automatiquement en haut de la page à chaque changement de route
   scrollBehavior() {
     return { top: 0 }

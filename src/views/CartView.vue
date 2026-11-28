@@ -1,4 +1,6 @@
 <script>
+import { cheminAsset } from '@/utils/assets'
+
 function formaterDateLocale(date) {
   const annee = date.getFullYear()
   const mois = String(date.getMonth() + 1).padStart(2, '0')
@@ -164,7 +166,7 @@ export default {
     },
     imageParDefaut(event) {
       if (!event.target.src.includes('placeholder.svg')) {
-        event.target.src = '/images/placeholder.svg'
+        event.target.src = cheminAsset('images/placeholder.svg')
       }
     },
   },

@@ -3,6 +3,7 @@ import PackCard from '@/components/PackCard.vue'
 import PackFeatures from '@/components/PackFeatures.vue'
 import ReviewForm from '@/components/ReviewForm.vue'
 import ReviewList from '@/components/ReviewList.vue'
+import { cheminAsset } from '@/utils/assets'
 
 export default {
   name: 'PackDetailView',
@@ -74,7 +75,7 @@ export default {
     },
     imageParDefaut(event) {
       if (!event.target.src.includes('placeholder.svg')) {
-        event.target.src = '/images/placeholder.svg'
+        event.target.src = cheminAsset('images/placeholder.svg')
       }
     },
   },

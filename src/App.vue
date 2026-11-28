@@ -1,6 +1,7 @@
 <script>
 import { charger, effacerPrefixe, sauvegarder } from '@/utils/stockage'
 import { creerAvisInitiaux, creerInventaireInitial, creerPacksInitiaux } from '@/data/donneesDemo'
+import { cheminAsset } from '@/utils/assets'
 
 export default {
   name: 'App',
@@ -149,6 +150,9 @@ export default {
     anneeCourante() {
       return new Date().getFullYear()
     },
+    logoUrl() {
+      return cheminAsset('logo.png')
+    },
   },
   watch: {
     // Ferme automatiquement le menu mobile lors d'un changement de page
@@ -285,7 +289,7 @@ export default {
     <div class="header-barre">
       <div class="marque">
         <RouterLink to="/" class="marque-lien" aria-label="Accueil CapAventure Tunisie">
-          <img src="/logo.png" alt="CapAventure Tunisie" class="logo-site" width="110" height="70" />
+          <img :src="logoUrl" alt="CapAventure Tunisie" class="logo-site" width="110" height="70" />
         </RouterLink>
       </div>
 

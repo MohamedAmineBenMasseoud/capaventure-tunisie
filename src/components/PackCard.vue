@@ -1,4 +1,6 @@
 <script>
+import { cheminAsset } from '@/utils/assets'
+
 export default {
   name: 'PackCard',
   props: {
@@ -31,7 +33,7 @@ export default {
   methods: {
     imageParDefaut(event) {
       if (!event.target.src.includes('placeholder.svg')) {
-        event.target.src = '/images/placeholder.svg'
+        event.target.src = cheminAsset('images/placeholder.svg')
       }
     },
   },
