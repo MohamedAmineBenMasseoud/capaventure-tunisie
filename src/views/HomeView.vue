@@ -212,27 +212,28 @@ export default {
         @click="basculerActivite(act.motCle)"
       >
         <span class="mobile-tuile-boite">
-          <svg v-if="act.id === 'randonnee'" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 6V5a3 3 0 0 1 6 0v1" />
-            <rect x="5" y="6" width="14" height="14" rx="4" />
-            <path d="M9 12h6" />
+          <svg v-if="act.id === 'randonnee'" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 6V4.5a3 3 0 0 1 6 0V6" />
+            <rect x="4" y="6" width="16" height="14" rx="4" />
+            <path d="M8 11h8" />
+            <path d="M9 15h6" />
           </svg>
-          <svg v-else-if="act.id === 'kayak'" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="4" y1="20" x2="20" y2="4" />
-            <path d="M16 4l4 4-3 3-4-4 3-3z" />
-            <path d="M4 16l3-3 4 4-3 3-4-4z" />
+          <svg v-else-if="act.id === 'kayak'" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="21" x2="21" y2="3" />
+            <path d="M16 3l5 5-3.5 3.5-5-5L16 3z" />
+            <path d="M3 16l3.5-3.5 5 5L8 21l-5-5z" />
           </svg>
-          <svg v-else-if="act.id === 'bivouac'" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 20h18L12 4 3 20z" />
+          <svg v-else-if="act.id === 'bivouac'" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 20h20L12 4 2 20z" />
             <path d="M9 20l3-6 3 6" />
           </svg>
-          <svg v-else-if="act.id === 'escalade'" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="6" y="4" width="9" height="14" rx="4" />
-            <path d="m11 19 4-7 5 7H11z" />
+          <svg v-else-if="act.id === 'escalade'" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="3" width="9" height="15" rx="4.5" />
+            <path d="M10 20l5-8.5 5 8.5H10z" />
           </svg>
-          <svg v-else width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <ellipse cx="12" cy="12" rx="4" ry="9" />
-            <line x1="12" y1="3" x2="12" y2="21" />
+          <svg v-else width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <ellipse cx="12" cy="12" rx="4.5" ry="9.5" />
+            <line x1="12" y1="2.5" x2="12" y2="21.5" />
           </svg>
         </span>
         <span class="mobile-tuile-nom">{{ act.label }}</span>

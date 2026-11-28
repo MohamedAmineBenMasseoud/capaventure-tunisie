@@ -401,6 +401,9 @@ export default {
     <p>{{ agence }} : location de matériel de plein air</p>
   </footer>
 
+  <!-- Dégradé crème doux derrière le dock flottant mobile -->
+  <div v-show="!menuOuvert" class="bottom-dock-backdrop" aria-hidden="true"></div>
+
   <!-- Barre de navigation flottante divisée sur téléphone (< 900 px) -->
   <nav v-show="!menuOuvert" class="dock-split-mobile" aria-label="Navigation rapide mobile">
     <div class="dock-capsule">
