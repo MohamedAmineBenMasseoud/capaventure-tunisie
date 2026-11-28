@@ -169,6 +169,10 @@ export default {
     $route() {
       this.menuOuvert = false
     },
+    // Empêche le défilement de la page derrière le menu mobile ouvert
+    menuOuvert(ouvert) {
+      document.body.style.overflow = ouvert ? 'hidden' : ''
+    },
   },
   // Écoute la touche Échap pour fermer le menu mobile
   mounted() {
@@ -176,6 +180,7 @@ export default {
   },
   beforeUnmount() {
     window.removeEventListener('keydown', this.gererToucheEchap)
+    document.body.style.overflow = ''
   },
 }
 </script>
@@ -199,16 +204,16 @@ export default {
           type="button"
           class="bouton-burger"
           :aria-expanded="menuOuvert"
-          aria-controls="navigation-principale"
+          aria-controls="menu-mobile-secondaire"
           :aria-label="menuOuvert ? 'Fermer le menu' : 'Ouvrir le menu'"
           @click="menuOuvert = !menuOuvert"
         >
-          <svg v-if="!menuOuvert" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <svg v-if="!menuOuvert" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6" />
             <line x1="3" y1="12" x2="21" y2="12" />
             <line x1="3" y1="18" x2="21" y2="18" />
           </svg>
-          <svg v-else width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <svg v-else width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18" />
             <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
@@ -216,7 +221,8 @@ export default {
       </div>
     </div>
 
-    <nav id="navigation-principale" class="nav-principale" :class="{ ouvert: menuOuvert }" aria-label="Navigation principale">
+    <!-- Navigation horizontale sur ordinateur (>= 900 px) -->
+    <nav class="nav-desktop" aria-label="Navigation principale">
       <RouterLink to="/">Accueil</RouterLink>
       <RouterLink to="/packs">Packs</RouterLink>
       <RouterLink to="/materiel">Matériel</RouterLink>
@@ -230,6 +236,43 @@ export default {
       </label>
     </nav>
   </header>
+
+  <!-- Menu secondaire en superposition sur mobile (< 900 px) -->
+  <Transition name="overlay-menu">
+    <div v-if="menuOuvert" class="menu-mobile-fond" @click.self="menuOuvert = false">
+      <nav id="menu-mobile-secondaire" class="menu-mobile-panneau" aria-label="Menu secondaire">
+        <div class="menu-groupe">
+          <p class="menu-groupe-titre">CapAventure</p>
+          <RouterLink to="/avis" class="menu-lien-secondaire">
+            <span>Avis clients</span>
+            <span class="badge badge-categorie">{{ reviews.length }}</span>
+          </RouterLink>
+          <RouterLink to="/contact" class="menu-lien-secondaire">
+            <span>Contacter l'agence</span>
+            <span aria-hidden="true">→</span>
+          </RouterLink>
+        </div>
+
+        <div class="carte-club-promo" :class="{ actif: abonneClub }">
+          <p class="club-promo-surtitre">
+            {{ abonneClub ? 'Membre du club actif' : 'Club CapAventure' }}
+          </p>
+          <p class="club-promo-titre">L'aventure est meilleure ensemble.</p>
+          <p class="club-promo-texte">
+            Rejoignez le club CapAventure et profitez de la caution offerte et de privilèges exclusifs.
+          </p>
+          <button
+            type="button"
+            class="bouton bouton-pill"
+            :class="abonneClub ? 'secondaire' : 'bouton-accent'"
+            @click="abonneClub = !abonneClub"
+          >
+            {{ abonneClub ? 'Avantages club activés (Quitter)' : 'Rejoindre le club →' }}
+          </button>
+        </div>
+      </nav>
+    </div>
+  </Transition>
 
   <main id="contenu-principal">
     <RouterView
@@ -254,8 +297,8 @@ export default {
     <p>{{ agence }} : location de matériel de plein air</p>
   </footer>
 
-  <!-- Barre de navigation flottante sur téléphone (< 900 px) -->
-  <nav class="barre-mobile-flottante" aria-label="Navigation rapide mobile">
+  <!-- Barre de navigation flottante sur téléphone (< 900 px), masquée quand le menu est ouvert -->
+  <nav v-show="!menuOuvert" class="barre-mobile-flottante" aria-label="Navigation rapide mobile">
     <RouterLink to="/" class="dock-lien">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
