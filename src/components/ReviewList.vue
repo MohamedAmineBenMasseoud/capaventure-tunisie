@@ -54,7 +54,7 @@ export default {
 
           <div class="avis-note-bloc">
             <span class="avis-etoiles-dorees" :aria-label="review.note + ' étoiles sur 5'">
-              <span v-for="n in 5" :key="n" :class="{ vide: n > review.note }">★</span>
+              <span v-for="n in 5" :key="n" :class="{ 'etoile-vide': n > review.note }">★</span>
             </span>
             <span class="avis-note-pill" :class="classeNote(review.note)">{{ review.note }}/5</span>
           </div>

@@ -1222,7 +1222,7 @@ select,
   min-height: 44px;
   padding: var(--espace-2) var(--espace-3);
   border: 1px solid var(--couleur-bordure);
-  border-radius: var(--rayon-sm);
+  border-radius: 12px;
   background-color: var(--couleur-surface);
   color: var(--couleur-texte);
   font-family: inherit;
@@ -2951,10 +2951,16 @@ label.inline,
 }
 
 .synthese-chiffre {
-  font-size: 2.4rem;
+  font-size: 2.3rem;
   font-weight: 800;
   line-height: 1;
   color: var(--couleur-texte);
+}
+
+.synthese-sur-cinq {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--couleur-texte-doux);
 }
 
 .synthese-meta {
@@ -3005,7 +3011,7 @@ label.inline,
 /* Formulaire avis : dropdown pack, étoiles cliquables, bouton pleine largeur */
 .dropdown-bouton-form {
   background-color: var(--couleur-surface);
-  border-radius: var(--rayon-sm);
+  border-radius: 12px;
   min-height: 44px;
 }
 
@@ -3147,8 +3153,14 @@ label.inline,
   letter-spacing: 1px;
 }
 
-.avis-etoiles-dorees .vide {
-  color: #d6cebe;
+.avis-etoiles-dorees .etoile-vide {
+  color: #d6d3cb;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: inline;
+  line-height: 1;
 }
 
 .avis-note-pill {

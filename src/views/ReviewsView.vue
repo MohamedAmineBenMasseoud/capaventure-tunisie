@@ -88,10 +88,10 @@ export default {
         <!-- Carte de synthèse des notes -->
         <div v-if="reviews.length > 0" class="carte carte-synthese-notes">
           <div class="synthese-score">
-            <span class="synthese-chiffre">{{ noteMoyenne }}</span>
+            <span class="synthese-chiffre">{{ noteMoyenne }}<span class="synthese-sur-cinq"> / 5</span></span>
             <div class="synthese-meta">
               <span class="avis-etoiles-dorees" aria-hidden="true">
-                <span v-for="n in 5" :key="n" :class="{ vide: n > Math.round(Number(noteMoyenne)) }">★</span>
+                <span v-for="n in 5" :key="n" :class="{ 'etoile-vide': n > Math.round(Number(noteMoyenne)) }">★</span>
               </span>
               <span class="texte-petit">Basé sur {{ reviews.length }} avis</span>
             </div>
