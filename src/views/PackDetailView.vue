@@ -38,6 +38,11 @@ export default {
     annuler() {
       this.$emit('cancel-pack', this.variante.id)
     },
+    imageParDefaut(event) {
+      if (!event.target.src.includes('placeholder.svg')) {
+        event.target.src = '/images/placeholder.svg'
+      }
+    },
   },
   computed: {
     pack() {
@@ -66,7 +71,7 @@ export default {
   <section v-if="pack" class="section detail">
     <div class="detail-image">
       <div class="cadre" :class="{ 'out-of-stock': disponibilite === 0 }">
-        <img :src="image" :alt="titreComplet" />
+        <img :src="image" :alt="titreComplet" width="800" height="520" @error="imageParDefaut" />
       </div>
       <a :href="pack.lienGuide" target="_blank" rel="noopener noreferrer" class="bouton bouton-lien">
         Consulter le guide d'utilisation

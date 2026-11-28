@@ -73,7 +73,7 @@ export default {
           ],
           tailles: ['Taille S/M', 'Taille L/XL'],
           variantes: [
-            { id: 4001, nom: 'Falaise Zaghouan', couleur: '#64748b', image: '/images/pack_alpin.jpg', places: 8 },
+            { id: 4001, nom: 'Falaise Zaghouan', couleur: '#64748b', image: '/images/pack_escalade.jpg', places: 8 },
             { id: 4002, nom: 'Grande Voie', couleur: '#b34720', image: '/images/pack_trek.jpg', places: 5 },
           ],
         },
@@ -91,8 +91,8 @@ export default {
           ],
           tailles: ['2 personnes', '3 personnes'],
           variantes: [
-            { id: 5001, nom: 'Aïn Draham', couleur: '#15803d', image: '/images/pack_bivouac.jpg', places: 9 },
-            { id: 5002, nom: 'Parc El Feija', couleur: '#ca8a04', image: '/images/pack_trek.jpg', places: 4 },
+            { id: 5001, nom: 'Aïn Draham', couleur: '#15803d', image: '/images/pack_kroumirie.jpg', places: 9 },
+            { id: 5002, nom: 'Parc El Feija', couleur: '#ca8a04', image: '/images/pack_bivouac.jpg', places: 4 },
           ],
         },
         {
@@ -109,7 +109,7 @@ export default {
           ],
           tailles: ["Standard (jusqu'à 90 kg)", "XL (jusqu'à 120 kg)"],
           variantes: [
-            { id: 6001, nom: 'Lagon Djerba', couleur: '#0284c7', image: '/images/kayak_lagon.jpg', places: 7 },
+            { id: 6001, nom: 'Lagon Djerba', couleur: '#0284c7', image: '/images/pack_paddle.jpg', places: 7 },
             { id: 6002, nom: 'Côte Tabarka', couleur: '#0891b2', image: '/images/kayak_cotier.jpg', places: 3 },
           ],
         },

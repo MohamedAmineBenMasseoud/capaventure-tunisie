@@ -12,13 +12,27 @@ export default {
       return this.pack.variantes.reduce((total, v) => total + v.places, 0)
     },
   },
+  methods: {
+    imageParDefaut(event) {
+      if (!event.target.src.includes('placeholder.svg')) {
+        event.target.src = '/images/placeholder.svg'
+      }
+    },
+  },
 }
 </script>
 
 <template>
   <article class="carte pack-card" :class="{ complet: placesTotales === 0 }">
     <div class="carte-media">
-      <img :src="pack.variantes[0].image" :alt="pack.titre" />
+      <img
+        :src="pack.variantes[0].image"
+        :alt="pack.titre + ' — matériel de location CapAventure'"
+        width="800"
+        height="520"
+        loading="lazy"
+        @error="imageParDefaut"
+      />
       <span v-if="pack.enPromotion" class="promo-badge">PROMO</span>
     </div>
 
