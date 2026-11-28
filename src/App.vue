@@ -201,19 +201,15 @@ export default {
           Panier ({{ panier.length }})
         </RouterLink>
         <button
+          v-if="menuOuvert"
           type="button"
           class="bouton-burger"
           :aria-expanded="menuOuvert"
           aria-controls="menu-mobile-secondaire"
-          :aria-label="menuOuvert ? 'Fermer le menu' : 'Ouvrir le menu'"
-          @click="menuOuvert = !menuOuvert"
+          aria-label="Fermer le menu"
+          @click="menuOuvert = false"
         >
-          <svg v-if="!menuOuvert" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6" />
-            <line x1="3" y1="12" x2="21" y2="12" />
-            <line x1="3" y1="18" x2="21" y2="18" />
-          </svg>
-          <svg v-else width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18" />
             <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
