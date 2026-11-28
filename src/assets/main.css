@@ -218,8 +218,10 @@ p:last-child {
   flex-direction: column;
   gap: var(--espace-3);
   padding: var(--espace-3) 0;
-  background-color: var(--couleur-sable);
-  border-bottom: 1px solid var(--couleur-bordure);
+  background-color: rgba(247, 243, 235, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(214, 206, 190, 0.7);
+  box-shadow: 0 4px 16px rgba(31, 41, 36, 0.06);
   margin-bottom: var(--espace-5);
 }
 
@@ -872,12 +874,55 @@ footer {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   width: 44px;
   height: 44px;
   border-radius: 12px;
   background-color: var(--couleur-primaire-clair);
   color: var(--couleur-primaire-fonce);
   margin-bottom: var(--espace-3);
+}
+
+.piliers-cta-desktop {
+  display: none;
+}
+
+.piliers-cta-mobile {
+  width: 100%;
+  margin-top: var(--espace-4);
+}
+
+@media (min-width: 900px) {
+  .piliers-cta-desktop {
+    display: inline-flex;
+  }
+
+  .piliers-cta-mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .pilier-carte {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--espace-3);
+    padding: var(--espace-3) var(--espace-4);
+  }
+
+  .pilier-icone {
+    margin-bottom: 0;
+  }
+
+  .pilier-texte h3 {
+    font-size: 1rem;
+    margin-bottom: 2px;
+  }
+
+  .pilier-texte p {
+    font-size: var(--taille-petit);
+    line-height: 1.45;
+  }
 }
 
 .pilier-numero {
@@ -1959,6 +2004,31 @@ label.inline,
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+.dock-compteur.vide {
+  background-color: var(--couleur-sable-fonce);
+  color: var(--couleur-texte-doux);
+}
+
+@media (max-width: 599px) {
+  .grille-carrousel-mobile {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+    padding-bottom: var(--espace-3);
+    scrollbar-width: none;
+  }
+
+  .grille-carrousel-mobile::-webkit-scrollbar {
+    display: none;
+  }
+
+  .grille-carrousel-mobile .pack-card {
+    flex: 0 0 85%;
+    scroll-snap-align: start;
+  }
 }
 
 @media (max-width: 899px) {

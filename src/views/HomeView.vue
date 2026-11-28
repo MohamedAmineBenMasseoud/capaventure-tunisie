@@ -110,7 +110,7 @@ export default {
           Notre approche place la sécurité, la fiabilité du matériel et l'autonomie au centre de chaque expédition.
         </p>
       </div>
-      <RouterLink to="/packs" class="bouton bouton-secondaire bouton-pill">
+      <RouterLink to="/packs" class="bouton bouton-secondaire bouton-pill piliers-cta-desktop">
         Voir le catalogue →
       </RouterLink>
     </div>
@@ -131,10 +131,16 @@ export default {
             <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
           </svg>
         </div>
-        <h3>{{ avantage.titre }}</h3>
-        <p class="texte-doux">{{ avantage.texte }}</p>
+        <div class="pilier-texte">
+          <h3>{{ avantage.titre }}</h3>
+          <p class="texte-doux">{{ avantage.texte }}</p>
+        </div>
       </article>
     </div>
+
+    <RouterLink to="/packs" class="bouton bouton-secondaire bouton-pill piliers-cta-mobile">
+      Voir le catalogue →
+    </RouterLink>
   </section>
 
   <section class="section">
@@ -148,7 +154,7 @@ export default {
       </RouterLink>
     </div>
 
-    <div class="grille">
+    <div class="grille grille-carrousel-mobile">
       <PackCard v-for="pack in packsVedettes" :key="pack.id" :pack="pack" :reviews="reviews" />
     </div>
   </section>
