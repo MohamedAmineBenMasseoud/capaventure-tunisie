@@ -1,0 +1,27 @@
+CAPAVENTURE - VUE 3 + VITE + VUE ROUTER
+
+LANCER LE PROJET
+  1. Node.js 22.18 ou plus recent (verifier avec: node -v)
+  2. Dans le dossier du projet:
+       npm install        (une seule fois, besoin d'internet)
+       npm run dev        (ouvrir l'adresse affichee, ex: http://localhost:5173)
+  3. Verification avant rendu:  npm run build
+
+SANS INTERNET (universite)
+  Ton projet "vue-project-with-vite" contient deja un dossier node_modules avec
+  vue, vue-router, vite et @vitejs/plugin-vue.
+  Copie ce dossier node_modules dans ce projet, puis lance directement:  npm run dev
+
+STRUCTURE
+  index.html                 page unique (div id="app")
+  public/images/             images (placeholders a remplacer, garder les memes noms)
+  src/main.js                createApp + router + mount
+  src/App.vue                donnees partagees (panier, avis, stock) + navigation + RouterView
+  src/router/index.js        8 routes (chargement differe)
+  src/views/                 une page par fichier
+  src/components/            PackCard, PackFeatures, ReviewForm, ReviewList, GearCard
+  src/assets/main.css        style
+
+REGLE
+  Les donnees partagees sont dans App.vue. Les pages recoivent des props
+  (RouterView :packs="packs") et renvoient des evenements ($emit) que App.vue ecoute.
