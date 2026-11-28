@@ -60,29 +60,44 @@ export default {
 </script>
 
 <template>
-  <section class="hero-editorial section">
-    <p class="hero-surtitre">Équipement plein air en Tunisie</p>
-    <h1 class="hero-titre">L'aventure équipée au cœur des paysages de Tunisie.</h1>
-    <p class="hero-sous-titre">
-      {{ agence }} vous fournit du matériel certifié pour explorer les crêtes montagneuses, les côtes
-      méditerranéennes et les dunes du Sahara en toute autonomie.
-    </p>
-    <div class="hero-editorial-actions">
-      <RouterLink to="/packs" class="bouton bouton-accent">Découvrir nos packs</RouterLink>
-      <span v-if="nbPromos > 0" class="badge badge-promo">
-        {{ nbPromos }} {{ nbPromos > 1 ? 'packs' : 'pack' }} en promotion
-      </span>
-    </div>
-  </section>
-
-  <section class="banniere-panoramique section" aria-label="Paysages de Tunisie">
+  <section class="hero-cinema section" aria-label="Présentation CapAventure Tunisie">
     <img
       src="/images/hero_tunisie.jpg"
       alt="Randonneurs face aux montagnes et vallées de Tunisie au lever du soleil"
+      class="hero-cinema-img"
       width="1600"
       height="900"
       @error="imageParDefaut"
     />
+    <div class="hero-cinema-voile" aria-hidden="true"></div>
+
+    <div class="hero-cinema-contenu">
+      <div class="hero-cinema-haut">
+        <span v-if="nbPromos > 0" class="hero-pill-verre">
+          {{ nbPromos }} {{ nbPromos > 1 ? 'PACKS EN PROMO' : 'PACK EN PROMO' }}
+        </span>
+        <span v-else class="hero-pill-verre">LOCATION PLEIN AIR</span>
+      </div>
+
+      <div class="hero-cinema-bas">
+        <p class="hero-cinema-meta">
+          <span class="etoile" aria-hidden="true">★</span> 4.9 · MONTAGNE · MER · DÉSERT
+        </p>
+        <h1 class="hero-cinema-titre">{{ agence }}</h1>
+        <p class="hero-cinema-texte">
+          Matériel professionnel certifié pour vos expéditions en Tunisie : randonnées en Kroumirie,
+          kayak sur le Cap Bon et bivouac sous les étoiles du Sahara.
+        </p>
+        <div class="hero-cinema-actions">
+          <RouterLink to="/packs" class="bouton bouton-cinema-primaire">
+            ▶ Découvrir les packs
+          </RouterLink>
+          <RouterLink to="/materiel" class="bouton bouton-cinema-verre">
+            Explorer le matériel
+          </RouterLink>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="section section-piliers">
