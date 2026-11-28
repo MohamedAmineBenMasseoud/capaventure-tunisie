@@ -72,6 +72,12 @@ export default {
       this.tri = 'pertinence'
       this.menuTriOuvert = false
     },
+    classePoint(statut) {
+      if (statut === 'En stock') return 'ok'
+      if (statut === 'Stock faible') return 'faible'
+      if (statut === 'Rupture') return 'rupture'
+      return ''
+    },
   },
   computed: {
     libelleTriActif() {
@@ -111,6 +117,12 @@ export default {
       }
 
       return copie
+    },
+    totalUnites() {
+      return this.inventaire.reduce((total, a) => total + a.stock, 0)
+    },
+    referencesDisponibles() {
+      return this.inventaire.filter((a) => a.stock > 0).length
     },
     valeurTotale() {
       return this.inventaire.reduce((total, a) => total + a.prixJour * a.stock, 0)
@@ -201,9 +213,10 @@ export default {
           :key="statut"
           type="button"
           class="chip-filtre"
-          :class="{ actif: filtreStatut === statut }"
+          :class="{ actif: filtreStatut === statut, 'chip-rupture': statut === 'Rupture' }"
           @click="filtreStatut = statut"
         >
+          <span v-if="statut !== 'Tous'" class="filtre-point" :class="classePoint(statut)" aria-hidden="true"></span>
           {{ statut }} ({{ nombreParStatut(statut) }})
         </button>
       </div>
@@ -232,8 +245,18 @@ export default {
     </div>
 
     <div class="carte carte-resume-inventaire">
-      <span class="texte-doux">Valeur totale de l'inventaire disponible</span>
-      <p class="montant">{{ valeurTotale }} DT</p>
+      <div class="resume-kpi">
+        <span class="resume-kpi-valeur">{{ totalUnites }} unités</span>
+        <span class="texte-petit">Total en stock</span>
+      </div>
+      <div class="resume-kpi">
+        <span class="resume-kpi-valeur">{{ referencesDisponibles }} / {{ inventaire.length }}</span>
+        <span class="texte-petit">Références disponibles</span>
+      </div>
+      <div class="resume-kpi">
+        <span class="resume-kpi-valeur ok">{{ valeurTotale }} DT / jour</span>
+        <span class="texte-petit">Valeur locative totale</span>
+      </div>
     </div>
   </section>
 </template>

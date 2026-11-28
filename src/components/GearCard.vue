@@ -53,7 +53,7 @@ export default {
 <template>
   <article class="carte gear-card">
     <div class="gear-card-entete">
-      <div class="pilier-icone gear-icone" aria-hidden="true">
+      <div class="pilier-icone gear-icone" :class="classeStatut" aria-hidden="true">
         <svg v-if="typeIcone === 'tente'" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
           <path d="M2 20h20L12 4 2 20z" />
           <path d="M9 20l3-6 3 6" />
