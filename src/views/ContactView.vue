@@ -27,27 +27,38 @@ export default {
 </script>
 
 <template>
-  <section>
-    <h2>Contactez-nous</h2>
+  <section class="section">
+    <div class="section-entete">
+      <h2>Contactez-nous</h2>
+    </div>
 
     <p v-if="envoye" class="succes">Merci {{ nom }}, votre message a bien été envoyé.</p>
 
     <form v-else class="formulaire" @submit.prevent="envoyer">
-      <label for="contact-nom">Nom :</label>
-      <input type="text" id="contact-nom" v-model="nom" />
+      <div class="champ">
+        <label for="contact-nom" class="champ-label">Nom :</label>
+        <input type="text" id="contact-nom" class="champ-controle" v-model="nom" />
+      </div>
 
-      <label for="contact-email">Email :</label>
-      <input type="email" id="contact-email" v-model="email" />
+      <div class="champ">
+        <label for="contact-email" class="champ-label">Email :</label>
+        <input type="email" id="contact-email" class="champ-controle" v-model="email" />
+      </div>
 
-      <label for="contact-sujet">Sujet :</label>
-      <select id="contact-sujet" v-model="sujet">
-        <option v-for="s in sujets" :key="s">{{ s }}</option>
-      </select>
+      <div class="champ">
+        <label for="contact-sujet" class="champ-label">Sujet :</label>
+        <select id="contact-sujet" class="champ-controle" v-model="sujet">
+          <option v-for="s in sujets" :key="s">{{ s }}</option>
+        </select>
+      </div>
 
-      <label for="contact-message">Message :</label>
-      <textarea id="contact-message" v-model="message"></textarea>
+      <div class="champ">
+        <label for="contact-message" class="champ-label">Message :</label>
+        <textarea id="contact-message" class="champ-controle" v-model="message"></textarea>
+        <span class="champ-aide">10 caractères minimum</span>
+      </div>
 
-      <p v-if="erreur" class="erreur">{{ erreur }}</p>
+      <p v-if="erreur" class="champ-erreur">{{ erreur }}</p>
 
       <button class="bouton" type="submit">Envoyer</button>
     </form>

@@ -31,17 +31,21 @@ export default {
 </script>
 
 <template>
-  <section class="hero">
+  <section class="hero section">
     <h2>Louez votre matériel d'aventure en Tunisie</h2>
     <p>{{ agence }} vous équipe pour la montagne, la mer et le désert.</p>
-    <p v-if="nbPromos > 0" class="promo-badge">
-      {{ nbPromos }} {{ nbPromos > 1 ? 'packs' : 'pack' }} en promotion
-    </p>
-    <RouterLink to="/packs" class="bouton">Découvrir les packs</RouterLink>
+    <div class="hero-actions">
+      <RouterLink to="/packs" class="bouton bouton-accent">Découvrir les packs</RouterLink>
+      <span v-if="nbPromos > 0" class="badge badge-promo">
+        {{ nbPromos }} {{ nbPromos > 1 ? 'packs' : 'pack' }} en promotion
+      </span>
+    </div>
   </section>
 
-  <section>
-    <h2>Pourquoi nous choisir ?</h2>
+  <section class="section">
+    <div class="section-entete">
+      <h2>Pourquoi nous choisir ?</h2>
+    </div>
     <ul class="avantages">
       <li v-for="avantage in avantages" :key="avantage">{{ avantage }}</li>
     </ul>

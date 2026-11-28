@@ -23,15 +23,20 @@ export default {
 </script>
 
 <template>
-  <div class="carte gear-card">
-    <h3>{{ article.equipement }}</h3>
-    <p>{{ article.prixJour }} DT/jour</p>
-    <p v-if="article.stock === 0" class="rupture">Rupture temporaire</p>
-    <p v-else>{{ article.stock }} en stock</p>
-    <div class="actions">
-      <button class="petit" @click="decreaseStock" :disabled="article.stock === 0">-</button>
-      <button class="petit" @click="increaseStock">+</button>
+  <article class="carte gear-card">
+    <div class="carte-corps">
+      <h3>{{ article.equipement }}</h3>
+      <p class="montant">{{ article.prixJour }} DT/jour</p>
+      <p v-if="article.stock === 0" class="rupture">Rupture temporaire</p>
+      <p v-else class="ok">{{ article.stock }} en stock</p>
+    </div>
+
+    <div class="carte-pied actions">
+      <button class="petit" @click="decreaseStock" :disabled="article.stock === 0" aria-label="Diminuer le stock">
+        -
+      </button>
+      <button class="petit" @click="increaseStock" aria-label="Augmenter le stock">+</button>
       <button class="petit danger" @click="removeItem">Supprimer</button>
     </div>
-  </div>
+  </article>
 </template>

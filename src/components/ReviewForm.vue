@@ -32,16 +32,22 @@ export default {
   <form class="formulaire" @submit.prevent="onSubmit">
     <h3>Laisser un avis</h3>
 
-    <label for="nom">Votre nom :</label>
-    <input type="text" id="nom" v-model="nom" />
+    <div class="champ">
+      <label for="nom" class="champ-label">Votre nom :</label>
+      <input type="text" id="nom" class="champ-controle" v-model="nom" />
+    </div>
 
-    <label for="avis">Votre commentaire :</label>
-    <textarea id="avis" v-model="avis"></textarea>
+    <div class="champ">
+      <label for="avis" class="champ-label">Votre commentaire :</label>
+      <textarea id="avis" class="champ-controle" v-model="avis"></textarea>
+    </div>
 
-    <label for="note">Note :</label>
-    <select id="note" v-model.number="note">
-      <option v-for="n in 5" :key="n">{{ n }}</option>
-    </select>
+    <div class="champ">
+      <label for="note" class="champ-label">Note :</label>
+      <select id="note" class="champ-controle" v-model.number="note">
+        <option v-for="n in 5" :key="n">{{ n }}</option>
+      </select>
+    </div>
 
     <button class="bouton" type="submit">Publier l'avis</button>
   </form>

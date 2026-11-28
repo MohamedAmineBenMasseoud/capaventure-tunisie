@@ -15,8 +15,9 @@ export default {
     <h3>Commentaires :</h3>
     <ul>
       <li v-for="(review, index) in reviews" :key="index">
-        <strong>{{ review.nom }}</strong> : {{ review.note }}/5
-        <p>{{ review.avis }}</p>
+        <strong>{{ review.nom }}</strong>
+        <span class="badge badge-categorie" style="margin-left: 0.5rem">{{ review.note }}/5</span>
+        <p style="margin-top: 0.5rem">{{ review.avis }}</p>
       </li>
     </ul>
   </div>

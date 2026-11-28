@@ -32,18 +32,26 @@ export default {
 </script>
 
 <template>
-  <section>
-    <h2>Nos packs ({{ packsFiltres.length }})</h2>
+  <section class="section">
+    <div class="section-entete">
+      <h2>Nos packs ({{ packsFiltres.length }})</h2>
+    </div>
 
     <div class="filtres">
-      <input type="text" v-model="recherche" placeholder="Rechercher un pack..." />
-      <label class="inline">
+      <input
+        type="text"
+        class="champ-controle"
+        v-model="recherche"
+        placeholder="Rechercher un pack..."
+        aria-label="Rechercher un pack"
+      />
+      <label class="case-coche">
         <input type="checkbox" v-model="seulementPromo" />
         Promotions seulement
       </label>
     </div>
 
-    <p v-if="packsFiltres.length === 0" class="vide">Aucun pack ne correspond à votre recherche</p>
+    <p v-if="packsFiltres.length === 0" class="etat-vide">Aucun pack ne correspond à votre recherche</p>
     <div v-else class="grille">
       <PackCard v-for="pack in packsFiltres" :key="pack.id" :pack="pack" />
     </div>

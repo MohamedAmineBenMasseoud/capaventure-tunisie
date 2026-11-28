@@ -31,13 +31,15 @@ export default {
 </script>
 
 <template>
-  <section>
-    <h2>Avis des clients ({{ reviews.length }})</h2>
-    <p v-if="reviews.length > 0" class="montant">Note moyenne : {{ noteMoyenne }}/5</p>
+  <section class="section">
+    <div class="section-entete">
+      <h2>Avis des clients ({{ reviews.length }})</h2>
+      <p v-if="reviews.length > 0" class="montant">Note moyenne : {{ noteMoyenne }}/5</p>
+    </div>
 
     <ReviewForm @review-submitted="envoyerAvis" />
 
     <ReviewList v-if="reviews.length > 0" :reviews="reviews" />
-    <p v-else class="vide">Aucun avis pour le moment. Soyez le premier !</p>
+    <p v-else class="etat-vide">Aucun avis pour le moment. Soyez le premier !</p>
   </section>
 </template>

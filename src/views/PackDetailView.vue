@@ -63,45 +63,56 @@ export default {
 </script>
 
 <template>
-  <section v-if="pack" class="detail">
+  <section v-if="pack" class="section detail">
     <div class="detail-image">
       <div class="cadre" :class="{ 'out-of-stock': disponibilite === 0 }">
         <img :src="image" :alt="titreComplet" />
       </div>
-      <a :href="pack.lienGuide" target="_blank">Consulter le guide d'utilisation</a>
+      <a :href="pack.lienGuide" target="_blank" rel="noopener noreferrer" class="bouton bouton-lien">
+        Consulter le guide d'utilisation
+      </a>
     </div>
 
-    <div class="detail-info">
-      <h2>{{ titreComplet }}</h2>
-      <p>{{ pack.description }}</p>
-      <span v-if="pack.enPromotion" class="promo-badge">PACK EN PROMO</span>
+    <div class="detail-info carte">
+      <div class="section-entete">
+        <span v-if="pack.enPromotion" class="badge badge-promo">PACK EN PROMO</span>
+        <h2>{{ titreComplet }}</h2>
+        <p class="texte-doux">{{ pack.description }}</p>
+      </div>
 
       <p v-if="disponibilite > 10" class="ok">Places disponibles : {{ disponibilite }}</p>
       <p v-else-if="disponibilite > 0" class="warn">Dernières places : {{ disponibilite }}</p>
       <p v-else class="rupture">Complet</p>
 
-      <p>Caution : {{ caution }}</p>
+      <p><strong>Caution :</strong> {{ caution }}</p>
 
-      <h3>Équipements inclus</h3>
-      <PackFeatures :equipements="pack.equipements" />
-
-      <h3>Variantes</h3>
-      <div class="pastilles">
-        <div
-          v-for="(variante, index) in pack.variantes"
-          :key="variante.id"
-          class="pastille"
-          :class="{ active: index === indexVariante }"
-          :style="{ backgroundColor: variante.couleur }"
-          :title="variante.nom"
-          @mouseover="choisirVariante(index)"
-        ></div>
+      <div class="champ">
+        <h3>Équipements inclus</h3>
+        <PackFeatures :equipements="pack.equipements" />
       </div>
 
-      <select v-model="tailleChoisie">
-        <option value="" disabled>Choisir une taille</option>
-        <option v-for="taille in pack.tailles" :key="taille">{{ taille }}</option>
-      </select>
+      <div class="champ">
+        <h3>Variantes</h3>
+        <div class="pastilles">
+          <div
+            v-for="(variante, index) in pack.variantes"
+            :key="variante.id"
+            class="pastille"
+            :class="{ active: index === indexVariante }"
+            :style="{ backgroundColor: variante.couleur }"
+            :title="variante.nom"
+            @mouseover="choisirVariante(index)"
+          ></div>
+        </div>
+      </div>
+
+      <div class="champ">
+        <label for="taille-pack" class="champ-label">Taille</label>
+        <select id="taille-pack" class="champ-controle" v-model="tailleChoisie">
+          <option value="" disabled>Choisir une taille</option>
+          <option v-for="taille in pack.tailles" :key="taille">{{ taille }}</option>
+        </select>
+      </div>
 
       <div class="actions">
         <button class="bouton" :disabled="disponibilite === 0" @click="reserver">Réserver ce pack</button>
@@ -110,8 +121,9 @@ export default {
     </div>
   </section>
 
-  <section v-else>
+  <section v-else class="section etat-vide">
     <h2>Pack introuvable</h2>
+    <p>Le pack demandé n'existe pas ou n'est plus disponible.</p>
     <RouterLink to="/packs" class="bouton">Retour aux packs</RouterLink>
   </section>
 </template>

@@ -23,10 +23,12 @@ export default {
 </script>
 
 <template>
-  <section>
-    <h2>Catalogue d'équipement ({{ inventaire.length }})</h2>
+  <section class="section">
+    <div class="section-entete">
+      <h2>Catalogue d'équipement ({{ inventaire.length }})</h2>
+    </div>
 
-    <p v-if="inventaire.length === 0" class="vide">Aucun équipement disponible dans le catalogue</p>
+    <p v-if="inventaire.length === 0" class="etat-vide">Aucun équipement disponible dans le catalogue</p>
     <div v-else class="grille">
       <GearCard
         v-for="article in inventaire"
@@ -38,6 +40,8 @@ export default {
       />
     </div>
 
-    <p class="montant">Valeur totale de l'inventaire : {{ valeurTotale }} DT</p>
+    <div class="carte" style="margin-top: 1.5rem">
+      <p class="montant">Valeur totale de l'inventaire : {{ valeurTotale }} DT</p>
+    </div>
   </section>
 </template>

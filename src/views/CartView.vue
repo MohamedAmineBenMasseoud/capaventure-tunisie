@@ -57,37 +57,46 @@ export default {
 </script>
 
 <template>
-  <section>
-    <h2>Mon panier ({{ lignes.length }})</h2>
+  <div class="devis-grille section">
+    <section class="carte">
+      <h2>Mon panier ({{ lignes.length }})</h2>
 
-    <p v-if="lignes.length === 0" class="vide">Votre panier est vide</p>
-    <ul v-else class="liste-panier">
-      <li v-for="(ligne, index) in lignes" :key="index">
-        {{ ligne.packTitre }} - {{ ligne.nom }}
-        <button class="petit danger" @click="$emit('cancel-pack', ligne.id)">Retirer</button>
-      </li>
-    </ul>
-  </section>
+      <p v-if="lignes.length === 0" class="etat-vide">Votre panier est vide</p>
+      <ul v-else class="liste-panier">
+        <li v-for="(ligne, index) in lignes" :key="index">
+          <span>{{ ligne.packTitre }} - {{ ligne.nom }}</span>
+          <button class="petit danger" @click="$emit('cancel-pack', ligne.id)">Retirer</button>
+        </li>
+      </ul>
+    </section>
 
-  <section>
-    <h2>Devis</h2>
+    <section class="carte">
+      <h2>Devis</h2>
 
-    <label for="jours">Nombre de jours :</label>
-    <input type="number" id="jours" min="1" v-model.number="jours" />
+      <div class="champ">
+        <label for="jours" class="champ-label">Nombre de jours :</label>
+        <input type="number" id="jours" class="champ-controle" min="1" v-model.number="jours" />
+      </div>
 
-    <label class="inline">
-      <input type="checkbox" v-model="assuranceCasse" />
-      Assurance casse
-    </label>
+      <div class="champ">
+        <label class="case-coche">
+          <input type="checkbox" v-model="assuranceCasse" />
+          Assurance casse
+        </label>
+      </div>
 
-    <p>Caution : {{ abonneClub ? 'Offerte (membre du club)' : '250 DT' }}</p>
-    <p class="montant">Montant du devis : {{ montantDevis }}</p>
+      <p><strong>Caution :</strong> {{ abonneClub ? 'Offerte (membre du club)' : '250 DT' }}</p>
+      <p class="montant">Montant du devis : {{ montantDevis }}</p>
 
-    <button class="bouton secondaire" @click="afficherReglement = !afficherReglement">
-      {{ afficherReglement ? 'Masquer' : 'Afficher' }} les règles de sécurité
-    </button>
-    <ul v-show="afficherReglement" class="regles">
-      <li v-for="regle in reglesSecurite" :key="regle">{{ regle }}</li>
-    </ul>
-  </section>
+      <div class="actions">
+        <button class="bouton secondaire" @click="afficherReglement = !afficherReglement">
+          {{ afficherReglement ? 'Masquer' : 'Afficher' }} les règles de sécurité
+        </button>
+      </div>
+
+      <ul v-show="afficherReglement" class="regles">
+        <li v-for="regle in reglesSecurite" :key="regle">{{ regle }}</li>
+      </ul>
+    </section>
+  </div>
 </template>
