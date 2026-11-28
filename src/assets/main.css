@@ -216,7 +216,7 @@ p:last-child {
   gap: var(--espace-3);
   padding: var(--espace-3) 0;
   background-color: var(--couleur-sable);
-  border-bottom: 2px solid var(--couleur-primaire);
+  border-bottom: 1px solid var(--couleur-bordure);
   margin-bottom: var(--espace-5);
 }
 
@@ -268,14 +268,23 @@ p:last-child {
 .panier-mobile-badge {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   min-height: 44px;
-  padding: 0 var(--espace-3);
+  padding: 0 var(--espace-4);
   border-radius: var(--rayon-pill);
-  background-color: var(--couleur-primaire-clair);
+  background-color: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
   color: var(--couleur-primaire-fonce);
   font-size: var(--taille-petit);
   font-weight: 700;
   text-decoration: none;
+  box-shadow: var(--ombre-sm);
+  transition: background-color var(--transition-rapide), border-color var(--transition-rapide);
+}
+
+.panier-mobile-badge:hover {
+  background-color: var(--couleur-primaire-clair);
+  border-color: var(--couleur-primaire);
 }
 
 .bouton-burger {
@@ -629,8 +638,8 @@ footer {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(13, 21, 17, 0.9) 0%, rgba(13, 21, 17, 0.58) 52%, rgba(13, 21, 17, 0.16) 100%),
-    linear-gradient(0deg, rgba(13, 21, 17, 0.88) 0%, rgba(13, 21, 17, 0.18) 60%, rgba(13, 21, 17, 0.25) 100%);
+    linear-gradient(90deg, rgba(13, 21, 17, 0.82) 0%, rgba(13, 21, 17, 0.42) 55%, rgba(13, 21, 17, 0.08) 100%),
+    linear-gradient(0deg, rgba(13, 21, 17, 0.84) 0%, rgba(13, 21, 17, 0.16) 55%, rgba(13, 21, 17, 0.12) 100%);
 }
 
 .hero-cinema-contenu {
@@ -652,15 +661,15 @@ footer {
 .hero-pill-verre {
   display: inline-flex;
   align-items: center;
-  padding: 5px 12px;
-  border-radius: 8px;
-  background-color: rgba(13, 21, 17, 0.58);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 6px 14px;
+  border-radius: var(--rayon-pill);
+  background-color: rgba(179, 71, 32, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   backdrop-filter: blur(8px);
   color: #ffffff;
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
 }
 
 .hero-cinema-bas {
@@ -670,12 +679,12 @@ footer {
 .hero-cinema-meta {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.88);
-  margin-bottom: var(--espace-2);
+  letter-spacing: 0.14em;
+  color: #f6e7cb;
+  margin-bottom: var(--espace-3);
 }
 
 .hero-cinema-meta .etoile {
@@ -692,8 +701,8 @@ footer {
 
 .hero-cinema-texte {
   font-size: 0.98rem;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.84);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
   margin-bottom: var(--espace-5);
 }
 
@@ -703,28 +712,30 @@ footer {
   gap: var(--espace-3);
 }
 
-.bouton-cinema-primaire {
-  background-color: #16c79a;
-  color: #0b241c;
-  border-radius: 10px;
-  font-weight: 700;
-}
-
-.bouton-cinema-primaire:hover:not(:disabled) {
-  background-color: #12ad85;
-  color: #071913;
-}
-
-.bouton-cinema-verre {
-  background-color: rgba(255, 255, 255, 0.15);
+.bouton.bouton-cinema-primaire {
+  background-color: var(--couleur-primaire);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  border-radius: 10px;
-  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
 }
 
-.bouton-cinema-verre:hover:not(:disabled) {
-  background-color: rgba(255, 255, 255, 0.25);
+.bouton.bouton-cinema-primaire:hover:not(:disabled) {
+  background-color: #277353;
+  transform: translateY(-1px);
+}
+
+.bouton.bouton-cinema-verre {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+}
+
+.bouton.bouton-cinema-verre:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.22);
+  border-color: #ffffff;
 }
 
 @media (min-width: 900px) {
