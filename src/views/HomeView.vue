@@ -21,20 +21,20 @@ export default {
     return {
       avantages: [
         {
-          numero: '01',
-          titre: 'Matériel certifié',
+          id: 'securite',
+          titre: 'Sécurité & certification',
           texte:
             'Équipements professionnels contrôlés avant chaque départ pour la montagne, le littoral et le Sahara.',
         },
         {
-          numero: '02',
-          titre: 'Avantages club & sérénité',
+          id: 'fiabilite',
+          titre: 'Fiabilité & sérénité',
           texte:
             'Caution offerte pour les membres du club et assurance casse en option pour partir l’esprit libre.',
         },
         {
-          numero: '03',
-          titre: 'Formules sur mesure',
+          id: 'autonomie',
+          titre: 'Autonomie sur mesure',
           texte:
             'Packs complets de 3 à 7 jours adaptés à votre niveau, de Djebel Chambi aux dunes de Douz.',
         },
@@ -72,14 +72,12 @@ export default {
     <div class="hero-cinema-voile" aria-hidden="true"></div>
 
     <div class="hero-cinema-contenu">
-      <div class="hero-cinema-haut">
+      <div class="hero-cinema-bas">
         <span v-if="nbPromos > 0" class="hero-pill-verre">
           {{ nbPromos }} {{ nbPromos > 1 ? 'PACKS EN PROMO' : 'PACK EN PROMO' }}
         </span>
         <span v-else class="hero-pill-verre">LOCATION PLEIN AIR</span>
-      </div>
 
-      <div class="hero-cinema-bas">
         <p class="hero-cinema-meta">MONTAGNE · MER · DÉSERT</p>
         <h1 class="hero-cinema-titre">{{ agence }}</h1>
         <p class="hero-cinema-texte">
@@ -88,7 +86,7 @@ export default {
         </p>
         <div class="hero-cinema-actions">
           <RouterLink to="/packs" class="bouton bouton-cinema-primaire">
-            ▶ Découvrir les packs
+            Découvrir les packs →
           </RouterLink>
           <RouterLink to="/materiel" class="bouton bouton-cinema-verre">
             Explorer le matériel
@@ -100,15 +98,33 @@ export default {
 
   <section class="section section-piliers">
     <div class="piliers-entete">
-      <h2>Pourquoi choisir {{ agence }}&nbsp;?</h2>
-      <p class="texte-doux">
-        Notre approche place la sécurité, la fiabilité du matériel et l'autonomie au centre de chaque expédition.
-      </p>
+      <div>
+        <h2>Pourquoi choisir {{ agence }}&nbsp;?</h2>
+        <p class="texte-doux">
+          Notre approche place la sécurité, la fiabilité du matériel et l'autonomie au centre de chaque expédition.
+        </p>
+      </div>
+      <RouterLink to="/packs" class="bouton bouton-secondaire bouton-pill">
+        Voir le catalogue →
+      </RouterLink>
     </div>
 
     <div class="grille-piliers">
-      <article v-for="avantage in avantages" :key="avantage.numero" class="carte pilier-carte">
-        <span class="pilier-numero">{{ avantage.numero }}</span>
+      <article v-for="avantage in avantages" :key="avantage.id" class="carte pilier-carte">
+        <div class="pilier-icone" aria-hidden="true">
+          <svg v-if="avantage.id === 'securite'" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <polyline points="9 12 11 14 15 10" />
+          </svg>
+          <svg v-else-if="avantage.id === 'fiabilite'" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="6" />
+            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+          </svg>
+          <svg v-else width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+          </svg>
+        </div>
         <h3>{{ avantage.titre }}</h3>
         <p class="texte-doux">{{ avantage.texte }}</p>
       </article>

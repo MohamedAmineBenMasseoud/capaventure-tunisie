@@ -309,8 +309,56 @@ p:last-child {
 }
 
 /* Navigation ordinateur masquée sur mobile */
-.nav-desktop {
+.nav-desktop,
+.header-actions-desktop {
   display: none;
+}
+
+.bouton-club-desktop,
+.panier-desktop-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 var(--espace-4);
+  border-radius: var(--rayon-pill);
+  font-family: inherit;
+  font-size: var(--taille-petit);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition-rapide), border-color var(--transition-rapide),
+    color var(--transition-rapide);
+}
+
+.bouton-club-desktop {
+  background-color: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  color: var(--couleur-texte);
+}
+
+.bouton-club-desktop:hover {
+  background-color: var(--couleur-sable-fonce);
+}
+
+.bouton-club-desktop.actif {
+  background-color: var(--couleur-primaire-clair);
+  border-color: var(--couleur-primaire);
+  color: var(--couleur-primaire-fonce);
+}
+
+.panier-desktop-badge {
+  background-color: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  color: var(--couleur-primaire-fonce);
+  box-shadow: var(--ombre-sm);
+}
+
+.panier-desktop-badge:hover,
+.panier-desktop-badge.router-link-exact-active {
+  background-color: var(--couleur-primaire);
+  border-color: var(--couleur-primaire);
+  color: #ffffff;
 }
 
 .nav-desktop a {
@@ -521,6 +569,13 @@ p:last-child {
     align-items: center;
     gap: var(--espace-2);
   }
+
+  .header-actions-desktop {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-2);
+    flex-shrink: 0;
+  }
 }
 
 footer {
@@ -651,13 +706,7 @@ footer {
   padding: var(--espace-5);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: var(--espace-6);
-}
-
-.hero-cinema-haut {
-  display: flex;
-  align-items: center;
+  justify-content: flex-end;
 }
 
 .hero-pill-verre {
@@ -665,13 +714,14 @@ footer {
   align-items: center;
   padding: 6px 14px;
   border-radius: var(--rayon-pill);
-  background-color: rgba(179, 71, 32, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: rgba(179, 71, 32, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   backdrop-filter: blur(8px);
   color: #ffffff;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.1em;
+  margin-bottom: var(--espace-3);
 }
 
 .hero-cinema-bas {
@@ -774,10 +824,18 @@ footer {
 }
 
 .piliers-entete {
-  max-width: 640px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--espace-4);
   padding-bottom: var(--espace-5);
   margin-bottom: var(--espace-5);
   border-bottom: 1px solid var(--couleur-sable-fonce);
+}
+
+.piliers-entete p {
+  max-width: 60ch;
 }
 
 .piliers-entete h2 {
@@ -807,6 +865,18 @@ footer {
   padding: var(--espace-5);
   border: 1px solid rgba(214, 206, 190, 0.75);
   box-shadow: 0 4px 14px rgba(31, 41, 36, 0.05);
+}
+
+.pilier-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--couleur-primaire-clair);
+  color: var(--couleur-primaire-fonce);
+  margin-bottom: var(--espace-3);
 }
 
 .pilier-numero {
