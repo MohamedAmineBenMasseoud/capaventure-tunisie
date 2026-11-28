@@ -80,9 +80,7 @@ export default {
       </div>
 
       <div class="hero-cinema-bas">
-        <p class="hero-cinema-meta">
-          <span class="etoile" aria-hidden="true">★</span> 4.9 · MONTAGNE · MER · DÉSERT
-        </p>
+        <p class="hero-cinema-meta">MONTAGNE · MER · DÉSERT</p>
         <h1 class="hero-cinema-titre">{{ agence }}</h1>
         <p class="hero-cinema-texte">
           Matériel professionnel certifié pour vos expéditions en Tunisie : randonnées en Kroumirie,
