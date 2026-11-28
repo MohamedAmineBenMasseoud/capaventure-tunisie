@@ -173,9 +173,9 @@ export default {
     <nav>
       <RouterLink to="/">Accueil</RouterLink>
       <RouterLink to="/packs">Packs</RouterLink>
+      <RouterLink to="/materiel">Matériel</RouterLink>
       <RouterLink to="/panier">Panier ({{ panier.length }})</RouterLink>
       <RouterLink to="/avis">Avis ({{ reviews.length }})</RouterLink>
-      <RouterLink to="/materiel">Matériel</RouterLink>
       <RouterLink to="/contact">Contact</RouterLink>
     </nav>
 
