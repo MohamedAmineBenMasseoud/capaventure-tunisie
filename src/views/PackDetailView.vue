@@ -116,6 +116,7 @@ export default {
 </script>
 
 <template>
+  <div class="vue-racine">
   <template v-if="pack">
     <nav class="fil-ariane" aria-label="Fil d'Ariane">
       <RouterLink to="/">Accueil</RouterLink>
@@ -291,4 +292,5 @@ export default {
     <p>Le pack demandé n'existe pas ou n'est plus disponible.</p>
     <RouterLink to="/packs" class="bouton bouton-pill">Retour aux packs</RouterLink>
   </section>
+  </div>
 </template>

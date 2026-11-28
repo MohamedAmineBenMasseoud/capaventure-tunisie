@@ -275,6 +275,11 @@ export default {
       }
     },
   },
+  computed: {
+    anneeCourante() {
+      return new Date().getFullYear()
+    },
+  },
   watch: {
     // Ferme automatiquement le menu mobile lors d'un changement de page
     $route() {
@@ -433,30 +438,94 @@ export default {
   </Transition>
 
   <main id="contenu-principal">
-    <RouterView
-      :agence="agence"
-      :packs="packs"
-      :panier="panier"
-      :reservations="reservations"
-      :reviews="reviews"
-      :inventaire="inventaire"
-      :abonne-club="abonneClub"
-      :tarif-journalier-base="tarifJournalierBase"
-      :regles-securite="reglesSecurite"
-      @reserve-pack="ajouterAuPanier"
-      @cancel-pack="retirerDuPanier"
-      @toggle-membre="basculerMembre"
-      @create-reservation="creerReservation"
-      @cancel-reservation="annulerReservation"
-      @add-review="ajouterAvis"
-      @increase-stock="augmenterStock"
-      @decrease-stock="diminuerStock"
-      @remove-item="supprimerItem"
-    />
+    <!-- Transition en fondu entre les pages tout en conservant les props et événements -->
+    <RouterView v-slot="{ Component }">
+      <Transition name="fade" mode="out-in">
+        <component
+          :is="Component"
+          :agence="agence"
+          :packs="packs"
+          :panier="panier"
+          :reservations="reservations"
+          :reviews="reviews"
+          :inventaire="inventaire"
+          :abonne-club="abonneClub"
+          :tarif-journalier-base="tarifJournalierBase"
+          :regles-securite="reglesSecurite"
+          @reserve-pack="ajouterAuPanier"
+          @cancel-pack="retirerDuPanier"
+          @toggle-membre="basculerMembre"
+          @create-reservation="creerReservation"
+          @cancel-reservation="annulerReservation"
+          @add-review="ajouterAvis"
+          @increase-stock="augmenterStock"
+          @decrease-stock="diminuerStock"
+          @remove-item="supprimerItem"
+        />
+      </Transition>
+    </RouterView>
   </main>
 
-  <footer>
-    <p>{{ agence }} : location de matériel de plein air</p>
+  <footer class="site-footer">
+    <div class="footer-grille">
+      <div class="footer-colonne">
+        <h2 class="footer-titre">{{ agence }}</h2>
+        <p class="footer-texte">
+          Location de matériel certifié de plein air pour vos expéditions en montagne, sur le littoral et dans le Sahara tunisien.
+        </p>
+      </div>
+
+      <div class="footer-colonne">
+        <h2 class="footer-titre">Liens rapides</h2>
+        <ul class="footer-liens">
+          <li><RouterLink to="/">Accueil</RouterLink></li>
+          <li><RouterLink to="/packs">Packs d'aventure</RouterLink></li>
+          <li><RouterLink to="/materiel">Catalogue matériel</RouterLink></li>
+          <li><RouterLink to="/panier">Mon panier</RouterLink></li>
+          <li><RouterLink to="/mes-reservations">Mes réservations</RouterLink></li>
+          <li><RouterLink to="/avis">Avis des clients</RouterLink></li>
+        </ul>
+      </div>
+
+      <div class="footer-colonne">
+        <h2 class="footer-titre">Contact</h2>
+        <ul class="footer-infos">
+          <li>14 Av. Habib Bourguiba, 1001 Tunis &amp; Djerba</li>
+          <li>Tél. : +216 71 234 567</li>
+          <li>E-mail : bonjour@capaventure.tn</li>
+          <li>Lun – Sam : 08h00 – 19h00</li>
+        </ul>
+      </div>
+
+      <div class="footer-colonne">
+        <h2 class="footer-titre">Réseaux sociaux</h2>
+        <p class="footer-texte">Suivez nos prochaines sorties et conseils bivouac en Tunisie.</p>
+        <div class="footer-reseaux">
+          <a href="#reseaux" class="footer-social-btn" aria-label="CapAventure sur Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+          </a>
+          <a href="#reseaux" class="footer-social-btn" aria-label="CapAventure sur Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+            </svg>
+          </a>
+          <a href="#reseaux" class="footer-social-btn" aria-label="CapAventure sur YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-copyright">
+      <p>© {{ anneeCourante }} {{ agence }} — Tous droits réservés.</p>
+    </div>
   </footer>
 
   <!-- Dégradé crème doux derrière le dock flottant mobile -->

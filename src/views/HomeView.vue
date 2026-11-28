@@ -139,6 +139,7 @@ export default {
 </script>
 
 <template>
+  <div class="vue-racine">
   <!-- =====================================================================
        VERSION MOBILE NATIVE (< 900 px) — inspirée du mockup CapAventure
        ===================================================================== -->
@@ -460,5 +461,6 @@ export default {
         <PackCard v-for="pack in packsVedettes" :key="pack.id" :pack="pack" :reviews="reviews" />
       </div>
     </section>
+  </div>
   </div>
 </template>
