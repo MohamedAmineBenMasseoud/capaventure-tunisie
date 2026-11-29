@@ -11,9 +11,7 @@ export default {
       donneesChargees: false,
       demandeConfirmationReset: false,
       agence: 'CapAventure Tunisie',
-      client: 'Sami',
       abonneClub: true,
-      tarifJournalierBase: 75,
       panier: [],
       reservations: [],
       reviews: creerAvisInitiaux(),
@@ -79,31 +77,6 @@ export default {
       }
       this.panier = []
     },
-    annulerReservation(reference) {
-      const reservation = this.reservations.find((r) => r.reference === reference)
-      if (!reservation || reservation.statut === 'Annulée') {
-        return
-      }
-      reservation.statut = 'Annulée'
-      // Restitue les places et stocks lors de l'annulation
-      for (const ligne of reservation.lignes) {
-        let trouve = false
-        for (const pack of this.packs) {
-          const variante = pack.variantes.find((v) => v.id === ligne.id)
-          if (variante) {
-            variante.places += ligne.quantite
-            trouve = true
-            break
-          }
-        }
-        if (!trouve) {
-          const article = this.inventaire.find((a) => a.id === ligne.id)
-          if (article) {
-            article.stock += ligne.quantite
-          }
-        }
-      }
-    },
     ajouterAvis(review) {
       this.reviews.push(review)
     },
@@ -117,12 +90,6 @@ export default {
       const article = this.inventaire.find((a) => a.id === id)
       if (article && article.stock > 0) {
         article.stock -= 1
-      }
-    },
-    supprimerItem(id) {
-      const index = this.inventaire.findIndex((a) => a.id === id)
-      if (index > -1) {
-        this.inventaire.splice(index, 1)
       }
     },
     gererToucheEchap(event) {
@@ -424,17 +391,14 @@ export default {
           :reviews="reviews"
           :inventaire="inventaire"
           :abonne-club="abonneClub"
-          :tarif-journalier-base="tarifJournalierBase"
           :regles-securite="reglesSecurite"
           @reserve-pack="ajouterAuPanier"
           @cancel-pack="retirerDuPanier"
           @toggle-membre="basculerMembre"
           @create-reservation="creerReservation"
-          @cancel-reservation="annulerReservation"
           @add-review="ajouterAvis"
           @increase-stock="augmenterStock"
           @decrease-stock="diminuerStock"
-          @remove-item="supprimerItem"
         />
       </Transition>
     </RouterView>

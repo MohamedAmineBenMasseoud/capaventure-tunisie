@@ -11,7 +11,7 @@ export default {
       default: 0,
     },
   },
-  emits: ['increase-stock', 'decrease-stock', 'remove-item', 'add-to-cart'],
+  emits: ['increase-stock', 'decrease-stock', 'add-to-cart'],
   computed: {
     classeStatut() {
       if (this.article.stock === 0) {
@@ -46,9 +46,6 @@ export default {
     },
     decreaseStock() {
       this.$emit('decrease-stock', this.article.id)
-    },
-    removeItem() {
-      this.$emit('remove-item', this.article.id)
     },
     addToCart() {
       this.$emit('add-to-cart', this.article.id)

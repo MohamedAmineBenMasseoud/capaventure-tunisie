@@ -144,12 +144,6 @@ p:last-child {
   line-height: 1.65;
 }
 
-.montant {
-  font-weight: 700;
-  font-size: 1.15rem;
-  color: var(--couleur-primaire-fonce);
-}
-
 /* Conteneur & Mise en page */
 #app {
   width: 100%;
@@ -395,16 +389,6 @@ p:last-child {
 .nav-desktop a.router-link-active[href='/packs'] {
   background-color: var(--couleur-primaire);
   color: #ffffff;
-}
-
-.club {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--espace-2);
-  min-height: 44px;
-  padding: 0 var(--espace-2);
-  font-weight: 500;
-  cursor: pointer;
 }
 
 /* Menu secondaire mobile en superposition (overlay) */
@@ -765,89 +749,6 @@ p:last-child {
   }
 }
 
-/* Hero */
-.hero {
-  background: linear-gradient(135deg, var(--couleur-primaire) 0%, var(--couleur-primaire-fonce) 100%);
-  color: #ffffff;
-  padding: var(--espace-6) var(--espace-5);
-  border-radius: var(--rayon-lg);
-  box-shadow: var(--ombre-md);
-}
-
-.hero h2 {
-  color: #ffffff;
-  font-size: clamp(1.5rem, 3.2vw, 2.25rem);
-  margin-bottom: var(--espace-3);
-}
-
-.hero p {
-  color: rgba(255, 255, 255, 0.92);
-  max-width: 60ch;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--espace-3);
-  margin-top: var(--espace-5);
-}
-
-/* Accueil éditorial & bannière panoramique */
-.hero-editorial {
-  text-align: center;
-  padding: var(--espace-6) var(--espace-4) var(--espace-4);
-  max-width: 760px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.hero-surtitre {
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--couleur-accent);
-  margin-bottom: var(--espace-3);
-}
-
-.hero-titre {
-  font-size: clamp(1.85rem, 4vw, 2.75rem);
-  line-height: 1.15;
-  color: var(--couleur-texte);
-  margin-bottom: var(--espace-4);
-}
-
-.hero-sous-titre {
-  font-size: 1.05rem;
-  color: var(--couleur-texte-doux);
-  max-width: 58ch;
-  margin: 0 auto var(--espace-5);
-}
-
-.hero-editorial-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--espace-3);
-}
-
-.banniere-panoramique {
-  width: 100%;
-  border-radius: var(--rayon-lg);
-  overflow: hidden;
-  box-shadow: var(--ombre-md);
-  background-color: var(--couleur-sable-fonce);
-}
-
-.banniere-panoramique img {
-  width: 100%;
-  height: clamp(220px, 34vw, 420px);
-  object-fit: cover;
-  object-position: center;
-}
-
 /* Hero cinématique plein écran (inspiré carte streaming) */
 .hero-cinema {
   position: relative;
@@ -1062,18 +963,9 @@ p:last-child {
   display: none;
 }
 
-.piliers-cta-mobile {
-  width: 100%;
-  margin-top: var(--espace-4);
-}
-
 @media (min-width: 900px) {
   .piliers-cta-desktop {
     display: inline-flex;
-  }
-
-  .piliers-cta-mobile {
-    display: none;
   }
 }
 
@@ -1100,17 +992,8 @@ p:last-child {
   }
 }
 
-.pilier-numero {
-  display: inline-block;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--couleur-accent);
-  margin-bottom: var(--espace-2);
-}
-
 /* Boutons (zones cliquables >= 44 px) */
-.bouton,
-.petit {
+.bouton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1130,14 +1013,12 @@ p:last-child {
     border-color var(--transition-rapide), transform var(--transition-rapide);
 }
 
-.bouton,
-.bouton-primaire {
+.bouton {
   background-color: var(--couleur-primaire);
   color: #ffffff;
 }
 
-.bouton:hover:not(:disabled),
-.bouton-primaire:hover:not(:disabled) {
+.bouton:hover:not(:disabled) {
   background-color: var(--couleur-primaire-fonce);
 }
 
@@ -1162,18 +1043,6 @@ p:last-child {
   background-color: var(--couleur-primaire-clair);
 }
 
-.bouton-danger,
-.petit.danger {
-  background-color: var(--couleur-surface);
-  color: var(--couleur-erreur);
-  border-color: var(--couleur-erreur);
-}
-
-.bouton-danger:hover:not(:disabled),
-.petit.danger:hover:not(:disabled) {
-  background-color: var(--couleur-erreur-fond);
-}
-
 .bouton-lien {
   background-color: transparent;
   color: var(--couleur-primaire-fonce);
@@ -1185,24 +1054,7 @@ p:last-child {
   background-color: var(--couleur-sable-fonce);
 }
 
-.petit,
-.bouton-sm {
-  min-height: 44px;
-  min-width: 44px;
-  padding: var(--espace-2) var(--espace-3);
-  font-size: var(--taille-petit);
-  background-color: var(--couleur-surface);
-  color: var(--couleur-texte);
-  border-color: var(--couleur-bordure);
-}
-
-.petit:hover:not(:disabled),
-.bouton-sm:hover:not(:disabled) {
-  background-color: var(--couleur-sable);
-}
-
-.bouton:disabled,
-.petit:disabled {
+.bouton:disabled {
   background-color: #d1d5db;
   color: #4b5563;
   border-color: #d1d5db;
@@ -1268,8 +1120,7 @@ p:last-child {
 }
 
 /* Badges */
-.badge,
-.promo-badge {
+.badge {
   display: inline-flex;
   align-items: center;
   gap: var(--espace-1);
@@ -1281,12 +1132,6 @@ p:last-child {
   letter-spacing: 0.02em;
 }
 
-.promo-badge,
-.badge-promo {
-  background-color: var(--couleur-promo-fond);
-  color: var(--couleur-promo-texte);
-}
-
 .badge-complet {
   background-color: var(--couleur-erreur-fond);
   color: var(--couleur-erreur);
@@ -1295,13 +1140,6 @@ p:last-child {
 .badge-categorie {
   background-color: var(--couleur-primaire-clair);
   color: var(--couleur-primaire-fonce);
-}
-
-.carte .promo-badge {
-  position: absolute;
-  top: var(--espace-3);
-  right: var(--espace-3);
-  box-shadow: var(--ombre-sm);
 }
 
 /* Statuts & Messages */
@@ -1316,7 +1154,6 @@ p:last-child {
 }
 
 .rupture,
-.erreur,
 .champ-erreur {
   color: var(--couleur-erreur);
   font-weight: 600;
@@ -1332,7 +1169,6 @@ p:last-child {
   font-weight: 500;
 }
 
-.vide,
 .etat-vide {
   background-color: var(--couleur-surface);
   border: 1px dashed var(--couleur-bordure);
@@ -1430,45 +1266,21 @@ label.inline,
   margin-bottom: 0;
 }
 
-/* Barre de filtres */
-.filtres {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--espace-4);
-  background-color: var(--couleur-surface);
-  border: 1px solid var(--couleur-bordure);
-  border-radius: var(--rayon-md);
-  padding: var(--espace-4);
-  margin-bottom: var(--espace-5);
-  box-shadow: var(--ombre-sm);
-}
-
-.filtres input[type='text'] {
-  flex: 1 1 240px;
-  margin: 0;
-}
-
 /* Listes & Tableaux propres */
-.liste-propre,
-.avantages,
 .equipements,
 .regles,
-.liste-panier,
 .liste-avis ul {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.avantages,
 .equipements,
 .regles {
   display: grid;
   gap: var(--espace-2);
 }
 
-.avantages li,
 .equipements li,
 .regles li {
   position: relative;
@@ -1478,7 +1290,6 @@ label.inline,
   border-radius: var(--rayon-sm);
 }
 
-.avantages li::before,
 .equipements li::before {
   content: '✓';
   position: absolute;
@@ -1493,20 +1304,6 @@ label.inline,
   left: var(--espace-3);
   color: var(--couleur-accent);
   font-weight: 700;
-}
-
-.liste-panier li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--espace-3);
-  padding: var(--espace-3) 0;
-  border-bottom: 1px solid var(--couleur-sable-fonce);
-}
-
-.liste-panier li:last-child {
-  border-bottom: none;
 }
 
 .liste-avis li {
@@ -1616,19 +1413,6 @@ label.inline,
   box-shadow: 0 0 0 3px var(--couleur-primaire);
 }
 
-.devis-grille {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--espace-5);
-}
-
-@media (min-width: 900px) {
-  .devis-grille {
-    grid-template-columns: 1.2fr 1fr;
-    align-items: start;
-  }
-}
-
 /* ==========================================================================
    Composants modernes inspirés mobile-first (cartes pill, recherche, dock)
    ========================================================================== */
@@ -1643,29 +1427,6 @@ label.inline,
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--espace-3);
-}
-
-.bouton-cercle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background-color: var(--couleur-surface);
-  border: 1px solid var(--couleur-bordure);
-  color: var(--couleur-texte);
-  text-decoration: none;
-  font-size: 1.2rem;
-  font-weight: 700;
-  box-shadow: var(--ombre-sm);
-  transition: background-color var(--transition-rapide), transform var(--transition-rapide);
-}
-
-.bouton-cercle:hover {
-  background-color: var(--couleur-primaire);
-  color: #ffffff;
-  border-color: var(--couleur-primaire);
 }
 
 /* Cartes produits modernes */
@@ -1847,20 +1608,6 @@ label.inline,
   gap: var(--espace-2);
 }
 
-.select-pilule {
-  appearance: none;
-  -webkit-appearance: none;
-  border-radius: var(--rayon-pill) !important;
-  padding-left: var(--espace-4) !important;
-  padding-right: 38px !important;
-  background-color: var(--couleur-sable);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23425049' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 14px center;
-  cursor: pointer;
-  flex: 1 1 180px;
-}
-
 /* Menus déroulants personnalisés (PacksView) */
 .dropdown-custom {
   position: relative;
@@ -1997,11 +1744,6 @@ label.inline,
 
   .filtres-selects {
     flex-wrap: nowrap;
-  }
-
-  .select-pilule {
-    width: auto;
-    min-width: 190px;
   }
 }
 
@@ -3711,37 +3453,6 @@ label.inline,
   margin-bottom: 6px;
 }
 
-.liste-reservations {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espace-4);
-}
-
-.reservation-carte-entete {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--espace-3);
-  padding-bottom: var(--espace-3);
-  border-bottom: 1px solid var(--couleur-sable-fonce);
-}
-
-.reservation-lignes-resume {
-  list-style: none;
-  margin: var(--espace-3) 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.reservation-lignes-resume li {
-  display: flex;
-  justify-content: space-between;
-  font-size: var(--taille-petit);
-}
-
 /* Page Contact : grille 2 colonnes et encart coordonnées */
 .contact-sous-titre {
   margin-top: var(--espace-2);
@@ -3866,14 +3577,6 @@ label.inline,
 
 /* Optimisations spécifiques téléphone (< 600 px) */
 @media (max-width: 599px) {
-  .hero-editorial {
-    padding: var(--espace-4) var(--espace-2) var(--espace-2);
-  }
-
-  .banniere-panoramique img {
-    height: 200px;
-  }
-
   .section-piliers {
     padding: var(--espace-4);
   }
@@ -3883,26 +3586,8 @@ label.inline,
     max-width: 100%;
   }
 
-  .hero-editorial-actions .bouton,
   .carte-pied .bouton,
   .detail-info .actions .bouton {
-    width: 100%;
-  }
-
-  .gear-card .actions {
-    width: 100%;
-  }
-
-  .gear-card .actions .petit {
-    flex: 1;
-  }
-
-  .liste-panier li {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .liste-panier li .petit {
     width: 100%;
   }
 }

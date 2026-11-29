@@ -19,7 +19,7 @@ export default {
       },
     },
   },
-  emits: ['increase-stock', 'decrease-stock', 'remove-item', 'reserve-pack'],
+  emits: ['increase-stock', 'decrease-stock', 'reserve-pack'],
   data() {
     return {
       recherche: '',
@@ -250,7 +250,6 @@ export default {
         :quantite-panier="quantiteDansPanier(article.id)"
         @increase-stock="$emit('increase-stock', $event)"
         @decrease-stock="$emit('decrease-stock', $event)"
-        @remove-item="$emit('remove-item', $event)"
         @add-to-cart="$emit('reserve-pack', $event)"
       />
     </div>
