@@ -149,7 +149,7 @@ export default {
         class="champ-controle"
         v-model="nom"
         minlength="2"
-        placeholder="Ex : Amine Ben Salah"
+        placeholder="Ex : nom et prenom "
       />
     </div>
 
